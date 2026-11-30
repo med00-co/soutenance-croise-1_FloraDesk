@@ -1,1 +1,82 @@
 @import "tailwindcss";
+
+@theme {
+  /* Typographie (inchangée) */
+  --font-display: "Chakra Petch", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+
+  /* Fonds clairs (crème végétale) */
+  --color-cream-50: #f6f9f0;
+  --color-cream-100: #edf3e3;
+  --color-line-200: #d9e5cc;
+
+  /* Verts forêt (header, footer, titres) */
+  --color-forest-950: #0f2417;
+  --color-forest-900: #14301f;
+  --color-forest-800: #1d4a2e;
+
+  /* Verts feuille (actions principales) */
+  --color-leaf-100: #e3f3e6;
+  --color-leaf-200: #bfe3c8;
+  --color-leaf-500: #3fae60;
+  --color-leaf-600: #2b8a4a;
+
+  /* Accents */
+  --color-lime-300: #cdea8f;
+  --color-lime-400: #b7e06a;
+  --color-sun-400: #f2b84b;
+  --color-sun-600: #b8780f;
+
+  /* Textes */
+  --color-ink-900: #1b2a20;
+  --color-ink-700: #3f5346;
+  --color-ink-500: #6a7d70;
+
+  /* Alertes (stock critique, erreurs) */
+  --color-alert-100: #fdecea;
+  --color-alert-600: #d6453d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-lime-400);
+    color: var(--color-forest-950);
+  }
+}
+
+/* ---------- Décorations SVG (utilitaires réutilisables) ---------- */
+
+/* Motif de feuilles très discret pour le fond de page */
+@utility bg-leaves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232b8a4a' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M20 40c0-14 10-24 24-26 0 14-10 24-24 26z'/%3E%3Cpath d='M20 40l16-16'/%3E%3Cpath d='M80 100c0-14 10-24 24-26 0 14-10 24-24 26z'/%3E%3Cpath d='M80 100l16-16'/%3E%3Ccircle cx='96' cy='24' r='2'/%3E%3Ccircle cx='28' cy='92' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Petite icône feuille pour les titres */
+@utility icon-leaf {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23e3f3e6'/%3E%3Cpath d='M13 35c0-13 9-21 22-22 0 13-9 21-22 22z' fill='%232b8a4a'/%3E%3Cpath d='M13 35l13-13' stroke='%23e3f3e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Vague sous le header (couleur forest-900) */
+@utility wave-bottom {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V14C1200 42 960 42 720 24S240 -4 0 18Z' fill='%2314301f'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Vague au-dessus du footer */
+@utility wave-top {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40H1440V26C1200 -2 960 -2 720 16S240 44 0 22Z' fill='%2314301f'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
