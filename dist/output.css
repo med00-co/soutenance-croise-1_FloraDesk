@@ -7,7 +7,6 @@
     --font-mono: "Share Tech Mono", ui-monospace, monospace;
     --color-lime-300: #cdea8f;
     --color-lime-400: #b7e06a;
-    --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-sm: 24rem;
@@ -32,7 +31,6 @@
     --font-weight-bold: 700;
     --tracking-tight: -0.025em;
     --tracking-wide: 0.025em;
-    --radius-md: 0.375rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
@@ -252,6 +250,15 @@
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
+  .ml-3 {
+    margin-left: calc(var(--spacing) * 3);
+  }
+  .ml-4 {
+    margin-left: calc(var(--spacing) * 4);
+  }
+  .ml-6 {
+    margin-left: calc(var(--spacing) * 6);
+  }
   .block {
     display: block;
   }
@@ -263,6 +270,9 @@
   }
   .hidden {
     display: none;
+  }
+  .table {
+    display: table;
   }
   .h-12 {
     height: calc(var(--spacing) * 12);
@@ -291,8 +301,17 @@
   .flex-1 {
     flex: 1;
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
   .animate-pulse {
     animation: var(--animate-pulse);
+  }
+  .resize {
+    resize: both;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -305,6 +324,9 @@
   }
   .items-center {
     align-items: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
   }
   .gap-1\.5 {
     gap: calc(var(--spacing) * 1.5);
@@ -365,11 +387,17 @@
     --tw-border-style: dashed;
     border-style: dashed;
   }
+  .border-alert-600 {
+    border-color: var(--color-alert-600);
+  }
   .border-alert-600\/40 {
     border-color: color-mix(in srgb, #d6453d 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-alert-600) 40%, transparent);
     }
+  }
+  .border-leaf-500 {
+    border-color: var(--color-leaf-500);
   }
   .border-leaf-500\/50 {
     border-color: color-mix(in srgb, #3fae60 50%, transparent);
@@ -448,6 +476,9 @@
   }
   .p-10 {
     padding: calc(var(--spacing) * 10);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
   }
   .px-3\.5 {
     padding-inline: calc(var(--spacing) * 3.5);
@@ -626,6 +657,12 @@
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-forest-900 {
+    --tw-shadow-color: #14301f;
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-forest-900) var(--tw-shadow-alpha), transparent);
+    }
+  }
   .shadow-forest-900\/5 {
     --tw-shadow-color: color-mix(in srgb, #14301f 5%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -638,6 +675,12 @@
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-forest-900) 20%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
+  .shadow-leaf-600 {
+    --tw-shadow-color: #2b8a4a;
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-leaf-600) var(--tw-shadow-alpha), transparent);
+    }
+  }
   .shadow-leaf-600\/30 {
     --tw-shadow-color: color-mix(in srgb, #2b8a4a 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -646,6 +689,10 @@
   }
   .ring-lime-400 {
     --tw-ring-color: var(--color-lime-400);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
@@ -1079,6 +1126,11 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-content {
   syntax: "*";
   initial-value: "";
@@ -1139,6 +1191,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-content: "";
       --tw-translate-x: 0;
       --tw-translate-y: 0;
