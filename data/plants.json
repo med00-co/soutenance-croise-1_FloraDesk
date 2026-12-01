@@ -9,7 +9,7 @@
       "watering": "Fréquent",
       "quantity": 15,
       "price": 21.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Mentha_spicata_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mentha_spicata_L..jpg"
     },
     {
       "id": "plt-002",
@@ -20,7 +20,7 @@
       "watering": "Fréquent",
       "quantity": 65,
       "price": 32.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/Mentha_piperita_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-095.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mentha_piperita_01.JPG"
     },
     {
       "id": "plt-003",
@@ -31,7 +31,7 @@
       "watering": "Fréquent",
       "quantity": 13,
       "price": 40.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Basil-Basilico-Ocimum_basilicum-albahaca.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ocimum_basilicum_(Lamiaceae)_03.jpg"
     },
     {
       "id": "plt-004",
@@ -42,7 +42,7 @@
       "watering": "Fréquent",
       "quantity": 71,
       "price": 24.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ocimum_basilicum_%27Purple_Ruffles%27_kz01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ocimum_basilicum_%27Purple_Ruffles%27_kz01.jpg"
     },
     {
       "id": "plt-005",
@@ -53,7 +53,7 @@
       "watering": "Faible",
       "quantity": 73,
       "price": 29.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Rosmarinus_officinalis133095382.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salvia_rosmarinus_(10-04-2020),_vue_rapprochée.jpg"
     },
     {
       "id": "plt-006",
@@ -64,7 +64,7 @@
       "watering": "Faible",
       "quantity": 62,
       "price": 36.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Thymus_vulgaris_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-023.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thymus_vulgaris_2_(Espagne).JPG"
     },
     {
       "id": "plt-007",
@@ -75,7 +75,7 @@
       "watering": "Faible",
       "quantity": 75,
       "price": 25.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Thymus_citriodorus_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr_070906-8846_Thymus_citriodorus.jpg"
     },
     {
       "id": "plt-008",
@@ -86,7 +86,7 @@
       "watering": "Faible",
       "quantity": 0,
       "price": 31.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Salvia_officinalis_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salvia_officinalis_L._3355742911.jpg"
     },
     {
       "id": "plt-009",
@@ -97,7 +97,7 @@
       "watering": "Modéré",
       "quantity": 14,
       "price": 20.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Petroselinum_crispum_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Petroselinum_crispum_003.JPG"
     },
     {
       "id": "plt-010",
@@ -108,7 +108,7 @@
       "watering": "Modéré",
       "quantity": 12,
       "price": 25.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Petroselinum_crispum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-103.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Petroselinum_crispum_2011.JPG"
     },
     {
       "id": "plt-011",
@@ -119,7 +119,7 @@
       "watering": "Modéré",
       "quantity": 62,
       "price": 33.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/A_bunch_of_coriander.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coriandrum_sativum_003.JPG"
     },
     {
       "id": "plt-012",
@@ -130,7 +130,7 @@
       "watering": "Modéré",
       "quantity": 26,
       "price": 23.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Allium_schoenoprasum_LC0119.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Allium_schoenoprasum(01).jpg"
     },
     {
       "id": "plt-013",
@@ -141,7 +141,7 @@
       "watering": "Faible",
       "quantity": 44,
       "price": 44.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Aloysia_citrodora_002.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lippia_citriodora_0057.JPG"
     },
     {
       "id": "plt-014",
@@ -152,7 +152,7 @@
       "watering": "Faible",
       "quantity": 45,
       "price": 38.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Origanum_vulgare_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-100.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Origanum_vulgare3_ies.jpg"
     },
     {
       "id": "plt-015",
@@ -163,7 +163,7 @@
       "watering": "Faible",
       "quantity": 65,
       "price": 32.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Origanum_majorana_002.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Origanum_majorana_002.JPG"
     },
     {
       "id": "plt-016",
@@ -174,7 +174,7 @@
       "watering": "Faible",
       "quantity": 43,
       "price": 13.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/Laurus_nobilis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-084.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Laurus_nobilis_L..JPG"
     },
     {
       "id": "plt-017",
@@ -185,7 +185,7 @@
       "watering": "Modéré",
       "quantity": 68,
       "price": 20.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Melissa_officinalis_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Melissa_officinalis3.JPG"
     },
     {
       "id": "plt-018",
@@ -196,7 +196,7 @@
       "watering": "Faible",
       "quantity": 58,
       "price": 14.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Artemisia_dracunculus_002.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_dracunculus_HRM.jpg"
     },
     {
       "id": "plt-019",
@@ -207,7 +207,7 @@
       "watering": "Modéré",
       "quantity": 73,
       "price": 20.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Anethum_graveolens_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dill_(Anethum_graveolens).jpg"
     },
     {
       "id": "plt-020",
@@ -218,7 +218,7 @@
       "watering": "Faible",
       "quantity": 47,
       "price": 22.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Foeniculum_vulgare_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Foeniculum_vulgare.JPG"
     },
     {
       "id": "plt-021",
@@ -229,7 +229,7 @@
       "watering": "Faible",
       "quantity": 54,
       "price": 13.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Satureja_montana_002.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Satureja_montana_1c.JPG"
     },
     {
       "id": "plt-022",
@@ -240,7 +240,7 @@
       "watering": "Faible",
       "quantity": 74,
       "price": 29.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Artemisia_absinthium_003.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_absinthium_0001.JPG"
     },
     {
       "id": "plt-023",
@@ -251,7 +251,7 @@
       "watering": "Fréquent",
       "quantity": 14,
       "price": 24.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Cymbopogon_citratus_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Serai.jpg"
     },
     {
       "id": "plt-024",
@@ -262,7 +262,7 @@
       "watering": "Modéré",
       "quantity": 62,
       "price": 23.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Chamaemelum_nobile_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamaemelum_nobile_flower.JPG"
     },
     {
       "id": "plt-025",
@@ -273,7 +273,7 @@
       "watering": "Modéré",
       "quantity": 67,
       "price": 108.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Monstera_deliciosa2.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monstera_deliciosa1281872728.jpg"
     },
     {
       "id": "plt-026",
@@ -284,7 +284,7 @@
       "watering": "Modéré",
       "quantity": 53,
       "price": 170.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Monstera_adansonii_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monstera_adansonii_1.jpg"
     },
     {
       "id": "plt-027",
@@ -295,7 +295,7 @@
       "watering": "Modéré",
       "quantity": 61,
       "price": 160.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Ficus_elastica_leaves_02.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ficus_elastica_(3717430784).jpg"
     },
     {
       "id": "plt-028",
@@ -306,7 +306,7 @@
       "watering": "Modéré",
       "quantity": 3,
       "price": 173.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ficus_lyrata_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ficus_lyrata_1.jpg"
     },
     {
       "id": "plt-029",
@@ -317,7 +317,7 @@
       "watering": "Modéré",
       "quantity": 16,
       "price": 222.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Ficus_benjamina2.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ficus_benjamina_313926053.jpg"
     },
     {
       "id": "plt-030",
@@ -328,7 +328,7 @@
       "watering": "Modéré",
       "quantity": 66,
       "price": 236.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Epipremnum_aureum_31082012.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Money_plant_535353.jpg"
     },
     {
       "id": "plt-031",
@@ -339,7 +339,7 @@
       "watering": "Fréquent",
       "quantity": 13,
       "price": 202.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Spathiphyllum_wallisii_01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spathiphyllum_wallisii_(2).JPG"
     },
     {
       "id": "plt-032",
@@ -350,7 +350,7 @@
       "watering": "Fréquent",
       "quantity": 54,
       "price": 151.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Calathea_orbifolia.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Calathea_orbifolia_2.jpg"
     },
     {
       "id": "plt-033",
@@ -361,7 +361,7 @@
       "watering": "Fréquent",
       "quantity": 61,
       "price": 236.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Calathea_medallion.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Calathea_medallion.jpg"
     },
     {
       "id": "plt-034",
@@ -372,7 +372,7 @@
       "watering": "Faible",
       "quantity": 15,
       "price": 183.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Zamioculcas_zamiifolia_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zamioculcas_zamiifolia_1.jpg"
     },
     {
       "id": "plt-035",
@@ -383,7 +383,7 @@
       "watering": "Modéré",
       "quantity": 58,
       "price": 193.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Chlorophytum_comosum_in_a_pot.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spider_Plant_(Chlorophytum_comosum)_1.jpg"
     },
     {
       "id": "plt-036",
@@ -394,7 +394,7 @@
       "watering": "Faible",
       "quantity": 69,
       "price": 106.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dracaena_marginata_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr_061231-3049_Dracaena_marginata.jpg"
     },
     {
       "id": "plt-037",
@@ -405,7 +405,7 @@
       "watering": "Modéré",
       "quantity": 51,
       "price": 192.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Dypsis_lutescens_01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dypsis_lutescens_01.jpg"
     },
     {
       "id": "plt-038",
@@ -416,7 +416,7 @@
       "watering": "Modéré",
       "quantity": 39,
       "price": 167.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Howea_forsteriana.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Howea_forsteriana.jpg"
     },
     {
       "id": "plt-039",
@@ -427,7 +427,7 @@
       "watering": "Modéré",
       "quantity": 64,
       "price": 198.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Pilea_peperomioides_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pilea_peperomioides_Chinese_money_plant.jpg"
     },
     {
       "id": "plt-040",
@@ -438,7 +438,7 @@
       "watering": "Fréquent",
       "quantity": 51,
       "price": 143.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Nephrolepis_exaltata.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nephrolepis_exaltata.JPG"
     },
     {
       "id": "plt-041",
@@ -449,7 +449,7 @@
       "watering": "Modéré",
       "quantity": 37,
       "price": 225.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Anthurium_andraeanum_%285%29_1200.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr_080103-1397_Anthurium_andraeanum.jpg"
     },
     {
       "id": "plt-042",
@@ -460,7 +460,7 @@
       "watering": "Modéré",
       "quantity": 1,
       "price": 61.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Philodendron_birkin.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Philodendron_birkin.jpg"
     },
     {
       "id": "plt-043",
@@ -471,7 +471,7 @@
       "watering": "Fréquent",
       "quantity": 58,
       "price": 219.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Alocasia_sanderiana3.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alocasia_sanderiana3.jpg"
     },
     {
       "id": "plt-044",
@@ -482,7 +482,7 @@
       "watering": "Fréquent",
       "quantity": 62,
       "price": 128.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Maranta_leuconeura.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maranta_leuconeura.jpg"
     },
     {
       "id": "plt-045",
@@ -493,7 +493,7 @@
       "watering": "Faible",
       "quantity": 25,
       "price": 108.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Peperomia_Obtusifolia.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peperomia_Obtusifolia.jpg"
     },
     {
       "id": "plt-046",
@@ -504,7 +504,7 @@
       "watering": "Modéré",
       "quantity": 62,
       "price": 150.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Schefflera_arboricola_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schefflera_arboricola_001.JPG"
     },
     {
       "id": "plt-047",
@@ -515,7 +515,7 @@
       "watering": "Modéré",
       "quantity": 63,
       "price": 220.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/Aglaonema_commutatum_%27Silver_Queen%27_01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aglaonema_commutatum_%27Silver_Queen%27_01.jpg"
     },
     {
       "id": "plt-048",
@@ -526,7 +526,7 @@
       "watering": "Modéré",
       "quantity": 71,
       "price": 191.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Dieffenbachia_seguine.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dieffenbachia_seguine.jpg"
     },
     {
       "id": "plt-049",
@@ -537,7 +537,7 @@
       "watering": "Faible",
       "quantity": 4,
       "price": 419.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Olea_europaea_002.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olea_europaea_002.JPG"
     },
     {
       "id": "plt-050",
@@ -548,7 +548,7 @@
       "watering": "Modéré",
       "quantity": 40,
       "price": 284.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Citrus_limon_%28lemon%29.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_limon_(lemon).jpg"
     },
     {
       "id": "plt-051",
@@ -559,7 +559,7 @@
       "watering": "Modéré",
       "quantity": 12,
       "price": 277.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Citrus_sinensis_JPG01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_sinensis_JPG01.jpg"
     },
     {
       "id": "plt-052",
@@ -570,7 +570,7 @@
       "watering": "Modéré",
       "quantity": 65,
       "price": 213.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Citrus_clementina_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_clementina_001.JPG"
     },
     {
       "id": "plt-053",
@@ -581,7 +581,7 @@
       "watering": "Modéré",
       "quantity": 23,
       "price": 468.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Citrus_japonica_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_japonica_001.JPG"
     },
     {
       "id": "plt-054",
@@ -592,7 +592,7 @@
       "watering": "Modéré",
       "quantity": 61,
       "price": 458.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Citrus_paradisi_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_paradisi_001.JPG"
     },
     {
       "id": "plt-055",
@@ -603,7 +603,7 @@
       "watering": "Faible",
       "quantity": 34,
       "price": 445.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ficus_carica_.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ficus_carica_.jpg"
     },
     {
       "id": "plt-056",
@@ -614,7 +614,7 @@
       "watering": "Faible",
       "quantity": 47,
       "price": 154.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Punica_granatum_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Punica_granatum_001.JPG"
     },
     {
       "id": "plt-057",
@@ -625,7 +625,7 @@
       "watering": "Faible",
       "quantity": 52,
       "price": 172.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Prunus_dulcis_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prunus_dulcis_001.JPG"
     },
     {
       "id": "plt-058",
@@ -636,7 +636,7 @@
       "watering": "Fréquent",
       "quantity": 1,
       "price": 153.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Persea_americana_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Persea_americana_001.JPG"
     },
     {
       "id": "plt-059",
@@ -647,7 +647,7 @@
       "watering": "Modéré",
       "quantity": 57,
       "price": 329.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Malus_domestica_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Malus_domestica_001.JPG"
     },
     {
       "id": "plt-060",
@@ -658,7 +658,7 @@
       "watering": "Modéré",
       "quantity": 10,
       "price": 339.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Pyrus_communis_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pyrus_communis_001.JPG"
     },
     {
       "id": "plt-061",
@@ -669,7 +669,7 @@
       "watering": "Modéré",
       "quantity": 25,
       "price": 209.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Apricot_and_cross_section.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Apricot_and_cross_section.jpg"
     },
     {
       "id": "plt-062",
@@ -680,7 +680,7 @@
       "watering": "Modéré",
       "quantity": 5,
       "price": 390.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Autumn_Red_peaches.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Autumn_Red_peaches.jpg"
     },
     {
       "id": "plt-063",
@@ -691,7 +691,7 @@
       "watering": "Modéré",
       "quantity": 34,
       "price": 360.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Prunus_salicina_fruits.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prunus_salicina_fruits.jpg"
     },
     {
       "id": "plt-064",
@@ -702,7 +702,7 @@
       "watering": "Modéré",
       "quantity": 45,
       "price": 175.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cherry_Stella444.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cherry_Stella444.jpg"
     },
     {
       "id": "plt-065",
@@ -713,7 +713,7 @@
       "watering": "Modéré",
       "quantity": 40,
       "price": 359.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/Eriobotrya_japonica_fruits.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eriobotrya_japonica_fruits.jpg"
     },
     {
       "id": "plt-066",
@@ -724,7 +724,7 @@
       "watering": "Modéré",
       "quantity": 73,
       "price": 397.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Diospyros_kaki_fruit.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Diospyros_kaki_fruit.jpg"
     },
     {
       "id": "plt-067",
@@ -735,7 +735,7 @@
       "watering": "Faible",
       "quantity": 62,
       "price": 368.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Table_grapes_on_white.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_grapes_on_white.jpg"
     },
     {
       "id": "plt-068",
@@ -746,7 +746,7 @@
       "watering": "Faible",
       "quantity": 17,
       "price": 316.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Morus_nigra_fruits.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Morus_nigra_fruits.jpg"
     },
     {
       "id": "plt-069",
@@ -757,7 +757,7 @@
       "watering": "Faible",
       "quantity": 60,
       "price": 331.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ceratonia_siliqua_pods.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceratonia_siliqua_pods.jpg"
     },
     {
       "id": "plt-070",
@@ -768,7 +768,7 @@
       "watering": "Modéré",
       "quantity": 64,
       "price": 224.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Psidium_cattleyanum_fruit.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Psidium_cattleyanum_fruit.jpg"
     },
     {
       "id": "plt-071",
@@ -779,7 +779,7 @@
       "watering": "Fréquent",
       "quantity": 53,
       "price": 360.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg"
     },
     {
       "id": "plt-072",
@@ -790,7 +790,7 @@
       "watering": "Faible",
       "quantity": 17,
       "price": 402.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Dates005.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dates005.jpg"
     },
     {
       "id": "plt-073",
@@ -801,7 +801,7 @@
       "watering": "Faible",
       "quantity": 75,
       "price": 46.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Aloe_vera_flower_inset.png"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloe_vera_flower_inset.png"
     },
     {
       "id": "plt-074",
@@ -812,7 +812,7 @@
       "watering": "Faible",
       "quantity": 52,
       "price": 53.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Snake_Plant_%28Sansevieria_trifasciata_%27Laurentii%27%29.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Snake_Plant_(Sansevieria_trifasciata_%27Laurentii%27).jpg"
     },
     {
       "id": "plt-075",
@@ -823,7 +823,7 @@
       "watering": "Faible",
       "quantity": 19,
       "price": 65.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Crassula_ovata_700.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Crassula_ovata_01.jpg"
     },
     {
       "id": "plt-076",
@@ -834,7 +834,7 @@
       "watering": "Faible",
       "quantity": 25,
       "price": 52.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/Echeveria_elegans_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_de_alabastro_(Echeveria_elegans),_jardín_del_molino,_Sierra_de_San_Felipe,_Setúbal,_Portugal,_2012-05-11,_DD_01.JPG"
     },
     {
       "id": "plt-077",
@@ -845,7 +845,7 @@
       "watering": "Faible",
       "quantity": 13,
       "price": 53.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Echeveria_%27Perle_von_N%C3%BCrnberg%27.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Echeveria_%27Perle_von_N%C3%BCrnberg%27.jpg"
     },
     {
       "id": "plt-078",
@@ -856,7 +856,7 @@
       "watering": "Faible",
       "quantity": 9,
       "price": 22.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Haworthiopsis_attenuata_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Haworthiopsis_attenuata_1.jpg"
     },
     {
       "id": "plt-079",
@@ -867,7 +867,7 @@
       "watering": "Faible",
       "quantity": 44,
       "price": 77.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Agave_americana_R01.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Agave_americana.JPG"
     },
     {
       "id": "plt-080",
@@ -878,7 +878,7 @@
       "watering": "Faible",
       "quantity": 3,
       "price": 20.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Agave_attenuata_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Agave_attenuata_1.jpg"
     },
     {
       "id": "plt-081",
@@ -889,7 +889,7 @@
       "watering": "Faible",
       "quantity": 60,
       "price": 48.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Opuntia_ficus-indica_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Opuntia_ficus-indica_-_Indian_fig_opuntia.jpg"
     },
     {
       "id": "plt-082",
@@ -900,7 +900,7 @@
       "watering": "Faible",
       "quantity": 38,
       "price": 59.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Echinocactus_grusonii_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Echinocactus_grusonii_1.jpg"
     },
     {
       "id": "plt-083",
@@ -911,7 +911,7 @@
       "watering": "Faible",
       "quantity": 15,
       "price": 63.8,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Cereus_repandus_1.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cereus_repandus_1.jpg"
     },
     {
       "id": "plt-084",
@@ -922,7 +922,7 @@
       "watering": "Modéré",
       "quantity": 59,
       "price": 70.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Schlumbergera_truncata_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schlumbergera_truncata_001.JPG"
     },
     {
       "id": "plt-085",
@@ -933,7 +933,7 @@
       "watering": "Faible",
       "quantity": 21,
       "price": 32.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Sedum_morganianum_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sedum_morganianum_001.JPG"
     },
     {
       "id": "plt-086",
@@ -944,7 +944,7 @@
       "watering": "Faible",
       "quantity": 66,
       "price": 37.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Curio_rowleyanus_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Curio_rowleyanus_001.JPG"
     },
     {
       "id": "plt-087",
@@ -955,7 +955,7 @@
       "watering": "Faible",
       "quantity": 43,
       "price": 60.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Kalanchoe_blossfeldiana_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalanchoe_blossfeldiana.JPG"
     },
     {
       "id": "plt-088",
@@ -966,7 +966,7 @@
       "watering": "Faible",
       "quantity": 29,
       "price": 80.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Kalanchoe_tomentosa_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalanchoe_tomentosa_001.JPG"
     },
     {
       "id": "plt-089",
@@ -977,7 +977,7 @@
       "watering": "Faible",
       "quantity": 8,
       "price": 68.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Aeonium_arboreum_%27Zwartkop%27_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aeonium_arboreum_%27Zwartkop%27_001.JPG"
     },
     {
       "id": "plt-090",
@@ -988,7 +988,7 @@
       "watering": "Faible",
       "quantity": 4,
       "price": 36.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Sempervivum_tectorum_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sempervivum_tectorum_001.JPG"
     },
     {
       "id": "plt-091",
@@ -999,7 +999,7 @@
       "watering": "Faible",
       "quantity": 22,
       "price": 22.2,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Euphorbia_trigona_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Euphorbia_trigona_001.JPG"
     },
     {
       "id": "plt-092",
@@ -1010,7 +1010,7 @@
       "watering": "Faible",
       "quantity": 69,
       "price": 103.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Portulacaria_afra_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portulacaria_afra_001.JPG"
     },
     {
       "id": "plt-093",
@@ -1021,7 +1021,7 @@
       "watering": "Faible",
       "quantity": 6,
       "price": 59.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/Gasteria_bicolor_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gasteria_bicolor_001.JPG"
     },
     {
       "id": "plt-094",
@@ -1032,7 +1032,7 @@
       "watering": "Faible",
       "quantity": 24,
       "price": 62.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Lithops_lesliei_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lithops_lesliei_001.JPG"
     },
     {
       "id": "plt-095",
@@ -1043,7 +1043,7 @@
       "watering": "Faible",
       "quantity": 2,
       "price": 29.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Mammillaria_elongata_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mammillaria_elongata_001.JPG"
     },
     {
       "id": "plt-096",
@@ -1054,7 +1054,7 @@
       "watering": "Faible",
       "quantity": 67,
       "price": 38.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Graptopetalum_paraguayense_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Graptopetalum_paraguayense_001.JPG"
     },
     {
       "id": "plt-097",
@@ -1065,7 +1065,7 @@
       "watering": "Faible",
       "quantity": 66,
       "price": 209.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Lavandula_angustifolia_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula_angustifolia_003.JPG"
     },
     {
       "id": "plt-098",
@@ -1076,7 +1076,7 @@
       "watering": "Faible",
       "quantity": 17,
       "price": 66.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Lavandula_stoechas_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula_stoechas_001.JPG"
     },
     {
       "id": "plt-099",
@@ -1087,7 +1087,7 @@
       "watering": "Faible",
       "quantity": 23,
       "price": 111.0,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bougainvillea_spectabilis_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr_080614-9857_Bougainvillea_spectabilis.jpg"
     },
     {
       "id": "plt-100",
@@ -1098,7 +1098,7 @@
       "watering": "Modéré",
       "quantity": 54,
       "price": 138.9,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Jasminum_officinale_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jasminum_officinale_001.JPG"
     },
     {
       "id": "plt-101",
@@ -1109,7 +1109,7 @@
       "watering": "Modéré",
       "quantity": 10,
       "price": 109.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Trachelospermum_jasminoides_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trachelospermum_jasminoides_001.JPG"
     },
     {
       "id": "plt-102",
@@ -1120,7 +1120,7 @@
       "watering": "Faible",
       "quantity": 23,
       "price": 102.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Nerium_oleander_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nerium_oleander_001.JPG"
     },
     {
       "id": "plt-103",
@@ -1131,7 +1131,7 @@
       "watering": "Fréquent",
       "quantity": 33,
       "price": 125.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Hibiscus_rosa-sinensis_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hibiscus_rosa-sinensis_001.JPG"
     },
     {
       "id": "plt-104",
@@ -1142,7 +1142,7 @@
       "watering": "Modéré",
       "quantity": 53,
       "price": 91.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Rosa_hybrida_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_hybrid_Leonardo_da_Vinci.JPG"
     },
     {
       "id": "plt-105",
@@ -1153,7 +1153,7 @@
       "watering": "Modéré",
       "quantity": 22,
       "price": 98.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Rosa_banksiae_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_banksiae_001.JPG"
     },
     {
       "id": "plt-106",
@@ -1164,7 +1164,7 @@
       "watering": "Modéré",
       "quantity": 61,
       "price": 121.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Pelargonium_peltatum_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelargonium_peltatum_001.JPG"
     },
     {
       "id": "plt-107",
@@ -1175,7 +1175,7 @@
       "watering": "Modéré",
       "quantity": 67,
       "price": 190.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/Pelargonium_zonale_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelargonium_zonale_001.JPG"
     },
     {
       "id": "plt-108",
@@ -1186,7 +1186,7 @@
       "watering": "Faible",
       "quantity": 35,
       "price": 194.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Lantana_camara_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lantana_camara_001.JPG"
     },
     {
       "id": "plt-109",
@@ -1197,7 +1197,7 @@
       "watering": "Modéré",
       "quantity": 27,
       "price": 80.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Strelitzia_reginae_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Strelitzia_reginae_001.JPG"
     },
     {
       "id": "plt-110",
@@ -1208,7 +1208,7 @@
       "watering": "Fréquent",
       "quantity": 11,
       "price": 206.3,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hydrangea_macrophylla_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hydrangea_macrophylla_001.JPG"
     },
     {
       "id": "plt-111",
@@ -1219,7 +1219,7 @@
       "watering": "Fréquent",
       "quantity": 42,
       "price": 114.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Gardenia_jasminoides_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gardenia_jasminoides_001.JPG"
     },
     {
       "id": "plt-112",
@@ -1230,7 +1230,7 @@
       "watering": "Fréquent",
       "quantity": 23,
       "price": 222.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Camellia_japonica_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Camellia_japonica_001.JPG"
     },
     {
       "id": "plt-113",
@@ -1241,7 +1241,7 @@
       "watering": "Modéré",
       "quantity": 45,
       "price": 200.1,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Nandina_domestica_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nandina_domestica_001.JPG"
     },
     {
       "id": "plt-114",
@@ -1252,7 +1252,7 @@
       "watering": "Faible",
       "quantity": 45,
       "price": 144.6,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Cycas_revoluta_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cycas_revoluta_001.JPG"
     },
     {
       "id": "plt-115",
@@ -1263,7 +1263,7 @@
       "watering": "Faible",
       "quantity": 73,
       "price": 189.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Yucca_gloriosa_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yucca_gloriosa_001.JPG"
     },
     {
       "id": "plt-116",
@@ -1274,7 +1274,7 @@
       "watering": "Modéré",
       "quantity": 27,
       "price": 56.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Plumbago_auriculata_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plumbago_auriculata_001.JPG"
     },
     {
       "id": "plt-117",
@@ -1285,7 +1285,7 @@
       "watering": "Modéré",
       "quantity": 35,
       "price": 143.4,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Campsis_radicans_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Campsis_radicans_001.JPG"
     },
     {
       "id": "plt-118",
@@ -1296,7 +1296,7 @@
       "watering": "Modéré",
       "quantity": 72,
       "price": 177.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Agapanthus_africanus_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Agapanthus_africanus_001.JPG"
     },
     {
       "id": "plt-119",
@@ -1307,7 +1307,7 @@
       "watering": "Fréquent",
       "quantity": 72,
       "price": 92.5,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Petunia_hybrida_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Petunia_hybrida_001.JPG"
     },
     {
       "id": "plt-120",
@@ -1318,7 +1318,7 @@
       "watering": "Modéré",
       "quantity": 34,
       "price": 165.7,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Calendula_officinalis_001.JPG"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Calendula_officinalis_001.JPG"
     }
   ]
 }
