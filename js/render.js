@@ -186,4 +186,48 @@ export function renderKpis(kpis){
     kpiValue.textContent = `${kpis.value} DH`
 }
  
+// ------------------------------add Plants ---------------------------
+// --------------------------------------readFormValues()
+// ----------------------------------------------------
+export function readFormValues() {
+    return {
+        nom: document.getElementById('name').value.trim(),
+        scientificName: document.getElementById('scientificName').value.trim(),
+        categorie: document.getElementById('category-field').value.trim(),
+        exposition: document.getElementById('exposition').value.trim(),
+        watering: document.getElementById('watering').value.trim(),
+        quantite: document.getElementById('quantity').value.trim(),
+        prix: document.getElementById('price').value.trim(),
+        image: document.getElementById('image').value.trim()
+    };
+}
 
+// -----------------------------------------------showFormErrors(erreurs)
+export function showFormErrors(erreurs) {
+    const fields = {
+        nom:             { input: 'name',            error: 'name-error' },
+        scientificName:  { input: 'scientificName',  error: 'scientificName-error' },
+        categorie:       { input: 'category-field',  error: 'category-error' },
+        exposition:      { input: 'exposition',      error: 'exposition-error' },
+        watering:        { input: 'watering',        error: 'watering-error' },
+        quantite:        { input: 'quantity',        error: 'quantity-error' },
+        prix:            { input: 'price',           error: 'price-error' },
+        image:           { input: 'image',           error: 'image-error' }
+    };
+
+    for (const key in fields) {
+        const inputEl = document.getElementById(fields[key].input);
+        const errorEl = document.getElementById(fields[key].error);
+        const message = erreurs[key] || "";
+
+        if (errorEl) errorEl.textContent = message;
+
+        if (inputEl) {
+            if (message) {
+                inputEl.setAttribute('aria-invalid', 'true');
+            } else {
+                inputEl.removeAttribute('aria-invalid');
+            }
+        }
+    }
+}

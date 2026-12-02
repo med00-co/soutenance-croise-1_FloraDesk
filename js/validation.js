@@ -1,7 +1,8 @@
-export function validerForm(formObject) {
+export function validerForm(formObject ) {
     const  nomRegex = /^[\p{L}\s\-']{2,50}$/u
+    const scientificRegex = /^[\p{L}\d\s\-\.'×x()]{0,80}$/u;
     const quantityRegex = /^[0-9]+$/
-    const priceRegex = /^(?:[1-9]\d*|0)(?:\.\d{1,2})?$/
+    const priceRegex = /^(?:[1-9]\d*(?:\.\d{1,2})?|0\.(?:[1-9]\d?|0[1-9]))$/
     const imageRegex =  /^(https?:\/\/.+\.(jpe?g|png))?$/i
 
     const erreurs = {}
@@ -9,9 +10,20 @@ export function validerForm(formObject) {
     if (! nomRegex.test(formObject.nom)){
        erreurs.nom = `Le nom doit contenir entre 2 et 50 caractères et ne peut comporter que
         des lettres, des espaces, des tirets et des apostrophes.`
-    }else {
+    }
+    else {
         erreurs.nom = ""
     }
+
+    // ----------------------scientificName
+    if (! scientificRegex.test(formObject.scientificName)){
+       erreurs.scientificName = `Le nom doit contenir entre 2 et 50 caractères et ne peut comporter que
+        des lettres, des espaces, des tirets et des apostrophes.`
+    }
+    else {
+        erreurs.scientificName = ""
+    }
+
     
     // -------------------------------catégorie
     if(formObject.categorie === ""){
@@ -25,6 +37,13 @@ export function validerForm(formObject) {
         erreurs.exposition = "choisir une exposition!"
     }else{
         erreurs.exposition = ""
+    }
+
+    // --------------------------arrossage
+    if(formObject.watering === ""){
+        erreurs.watering = "choisir un arosage!"
+    }else{
+        erreurs.watering = ""
     }
 
     // ----------------------quantité

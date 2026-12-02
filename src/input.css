@@ -115,3 +115,62 @@
     transition: all 0.2s ease-in-out;
   }
 }
+
+/* ============================================================
+   Plant form — entrance & feedback animations
+   ============================================================ */
+
+@keyframes plant-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes plant-pop {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes plant-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+/* Staggered entrance of each field */
+#plant-form .field {
+  animation: plant-fade-up .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+#plant-form .field:nth-child(1) { animation-delay: .03s; }
+#plant-form .field:nth-child(2) { animation-delay: .07s; }
+#plant-form .field:nth-child(3) { animation-delay: .11s; }
+#plant-form .field:nth-child(4) { animation-delay: .15s; }
+#plant-form .field:nth-child(5) { animation-delay: .19s; }
+#plant-form .field:nth-child(6) { animation-delay: .23s; }
+#plant-form .field:nth-child(7) { animation-delay: .27s; }
+#plant-form .field:nth-child(8) { animation-delay: .31s; }
+
+/* Image preview pops in when it becomes visible */
+#plant-preview-img:not([hidden]) {
+  animation: plant-pop .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Hide the fallback leaf icon when an image is shown */
+#plant-preview-img:not([hidden]) + #plant-preview-empty {
+  display: none;
+}
+
+/* Optional: your existing JS can toggle this class on invalid submit */
+#plant-form.is-shaking {
+  animation: plant-shake .35s ease-in-out;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #plant-form .field,
+  #plant-preview-img:not([hidden]),
+  #plant-form.is-shaking {
+    animation: none !important;
+  }
+}

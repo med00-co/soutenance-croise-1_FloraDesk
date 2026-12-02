@@ -12,8 +12,10 @@ const inventoryLoader = document.getElementById('inventory-loader')
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
-import { renderPlants, renderKpis } from "./render.js";
+import { renderPlants, renderKpis, readFormValues , showFormErrors } from "./render.js";
 import { calculateKpis } from "./kpis.js";
+import { buildPlant , addPlant , isFormValid } from "./crud.js"
+import { validerForm } from "./validation.js"
 
 // =================================Functions ===================================
 
@@ -53,6 +55,7 @@ const init = () => {
     window.addEventListener('hashchange', navigate)
     navigate()
     loadPlants()
+    document.getElementById('plant-form').addEventListener('submit' , handleFormSubmit)
 }
 
 init()
@@ -80,7 +83,24 @@ async function loadPlants () {
 }
 
 
- 
+//  ---------------------------------add plant ---------------------------
+// ---------------------------------handleFormSubmit(event)
+function handleFormSubmit(event) {
+    event.preventDefault()
+    const form = document.getElementById('plant-form')
+    const formObject = readFormValues()
+    const erreurs = validerForm(formObject)
+    showFormErrors(erreurs)
+    if (!isFormValid(erreurs)) return ;
+    else {
+        const plant = buildPlant(formObject)
+        addPlant(plant)
+        renderPlants(SourceData.plants)
+        renderKpis(calculateKpis(SourceData.plants))
+    }
+    form.reset()
+    window.location.hash = '#inventaire'
 
+}
 
 

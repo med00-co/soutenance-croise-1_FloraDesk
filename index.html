@@ -99,67 +99,163 @@
       <div id="plants-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <!-- ========== PAGE 3 : AJOUT / MODIFICATION ========== -->
+        <!-- ========== PAGE 3 : AJOUT / MODIFICATION ========== -->
     <section id="ajout" data-page-section hidden class="space-y-8">
-      <h2 id="form-title" class="flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-forest-900 before:size-9 before:shrink-0 before:icon-leaf">Ajouter une plante</h2>
 
-      <form id="plant-form" novalidate class="mx-auto flex max-w-xl flex-col gap-5 rounded-3xl border border-line-200 bg-white p-6 shadow-lg shadow-forest-900/5 md:p-8">
-        <input type="hidden" id="plant-id">
-
+    <!-- ---- En-tête ---- -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <label for="name" class="mb-1 block text-sm font-medium text-ink-700">Nom</label>
-          <input type="text" id="name" name="name" required class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
-          <p id="name-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        <h2 id="form-title"
+            class="flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-forest-900 before:size-9 before:shrink-0 before:icon-leaf">
+            Ajouter une plante
+        </h2>
+        <p id="form-subtitle" class="mt-1 text-sm text-ink-700/70">
+            L’identifiant de la fiche est généré automatiquement.
+        </p>
         </div>
 
-        <div>
-          <label for="category-field" class="mb-1 block text-sm font-medium text-ink-700">Catégorie</label>
-          <select id="category-field" name="category" required class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+        <span class="inline-flex items-center gap-2 rounded-full bg-leaf-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-leaf-600 ring-1 ring-inset ring-leaf-500/20">
+        <span class="size-1.5 rounded-full bg-leaf-500"></span>
+        <span id="form-mode-label">Nouvelle fiche</span>
+        </span>
+    </div>
+
+    <!-- ---- Formulaire ---- -->
+    <form id="plant-form" novalidate
+            class="relative mx-auto flex max-w-3xl flex-col gap-6 overflow-hidden rounded-3xl border border-line-200 bg-white p-6 shadow-lg shadow-forest-900/5 md:p-8">
+
+        <!-- Accent bar décorative -->
+        <div aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-leaf-500 via-leaf-600 to-forest-900"></div>
+
+        <input type="hidden" id="plant-id" name="id">
+
+        <div class="grid gap-5 md:grid-cols-6">
+
+        <!-- Nom -->
+        <div class="field md:col-span-3">
+            <label for="name" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Nom <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="name" name="name" required autocomplete="off" placeholder="Menthe verte"
+                class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+            <p id="name-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        </div>
+
+        <!-- Nom scientifique -->
+        <div class="field md:col-span-3">
+            <label for="scientificName" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Nom scientifique
+            </label>
+            <input type="text" id="scientificName" name="scientificName" autocomplete="off" placeholder="Mentha spicata"
+                class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 italic text-ink-900 transition placeholder:not-italic placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+            <p id="scientificName-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        </div>
+
+        <!-- Catégorie -->
+        <div class="field md:col-span-3">
+            <label for="category-field" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Catégorie <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <select id="category-field" name="category" required
+                    class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
             <option value="">Choisir…</option>
             <option>Aromatique</option>
             <option>Plante d'intérieur</option>
             <option>Arbre fruitier</option>
             <option>Succulente</option>
             <option>Plante ornementale</option>
-          </select>
-          <p id="category-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+            </select>
+            <p id="category-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
 
-        <div>
-          <label for="exposition" class="mb-1 block text-sm font-medium text-ink-700">Exposition</label>
-          <select id="exposition" name="exposition" required class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+        <!-- Exposition -->
+        <div class="field md:col-span-3">
+            <label for="exposition" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Exposition <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <select id="exposition" name="exposition" required
+                    class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
             <option value="">Choisir…</option>
             <option>Plein soleil</option>
             <option>Mi-ombre</option>
             <option>Ombre</option>
             <option>Lumière indirecte</option>
-          </select>
-          <p id="exposition-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+            </select>
+            <p id="exposition-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
 
-        <div>
-          <label for="quantity" class="mb-1 block text-sm font-medium text-ink-700">Quantité</label>
-          <input type="text" id="quantity" name="quantity" inputmode="numeric" required class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 font-mono text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
-          <p id="quantity-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        <!-- Arrosage -->
+        <div class="field md:col-span-2">
+            <label for="watering" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Arrosage <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <select id="watering" name="watering" required
+                    class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+            <option value="">Choisir…</option>
+            <option>Rare</option>
+            <option>Modéré</option>
+            <option>Fréquent</option>
+            </select>
+            <p id="watering-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
 
-        <div>
-          <label for="price" class="mb-1 block text-sm font-medium text-ink-700">Prix unitaire (DH)</label>
-          <input type="text" id="price" name="price" inputmode="decimal" required class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 font-mono text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
-          <p id="price-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        <!-- Quantité -->
+        <div class="field md:col-span-2">
+            <label for="quantity" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Quantité <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="quantity" name="quantity" inputmode="numeric" required placeholder="15"
+                class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 font-mono text-ink-900 transition placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+            <p id="quantity-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
 
-        <div>
-          <label for="image" class="mb-1 block text-sm font-medium text-ink-700">URL de l'image (optionnel)</label>
-          <input type="url" id="image" name="image" class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
-          <p id="image-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        <!-- Prix -->
+        <div class="field md:col-span-2">
+            <label for="price" class="mb-1.5 block text-sm font-medium text-ink-700">
+            Prix unitaire (DH) <span class="text-alert-600" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="price" name="price" inputmode="decimal" required placeholder="21.20"
+                class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 font-mono text-ink-900 transition placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+            <p id="price-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
 
-        <button type="button" id="cancel-btn" class="order-2 rounded-xl border border-line-200 bg-white px-5 py-2.5 font-medium text-ink-700 transition hover:bg-cream-100 hover:text-ink-900">Annuler</button>
-        <button type="submit" id="save-btn" class="order-1 rounded-xl bg-leaf-600 px-5 py-2.5 font-bold text-white shadow-sm shadow-leaf-600/30 transition hover:bg-leaf-500 active:translate-y-px">Enregistrer</button>
-      </form>
+        <!-- Image + aperçu -->
+        <div class="field md:col-span-6">
+            <label for="image" class="mb-1.5 block text-sm font-medium text-ink-700">
+            URL de l’image <span class="font-normal text-ink-700/50">(optionnel)</span>
+            </label>
+            <div class="flex items-start gap-3">
+            <input type="url" id="image" name="image" inputmode="url" placeholder="https://…"
+                    class="w-full flex-1 rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
+
+            <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-line-200 bg-cream-50">
+                <img id="plant-preview-img" alt="" hidden class="size-full object-cover">
+                <svg id="plant-preview-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    class="size-6 text-leaf-600/50" aria-hidden="true">
+                <path d="M4 20c0-8 6-14 16-16 0 10-6 16-14 16H4Z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 20c4-4 8-6 12-8" stroke-linecap="round"/>
+                </svg>
+            </div>
+            </div>
+            <p id="image-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
+        </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col-reverse gap-3 border-t border-line-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
+        <button type="button" id="cancel-btn"
+                class="rounded-xl border border-line-200 bg-white px-5 py-2.5 font-medium text-ink-700 transition hover:bg-cream-100 hover:text-ink-900 active:translate-y-px">
+            Annuler
+        </button>
+        <button type="submit" id="save-btn"
+                class="rounded-xl bg-leaf-600 px-5 py-2.5 font-bold text-white shadow-sm shadow-leaf-600/30 transition hover:bg-leaf-500 hover:shadow-md hover:shadow-leaf-600/30 active:translate-y-px">
+            Enregistrer
+        </button>
+        </div>
+    </form>
     </section>
-
   </main>
 
   <!-- ========== FOOTER ========== -->
