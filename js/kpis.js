@@ -22,7 +22,8 @@ export function calculateKpis(plants) {
     function getBudget(accumulator , elem){
         return accumulator + (elem.quantity * elem.price)
     }
-    kpis.value = BudgetT.toFixed(2)
+    kpis.value = Number(BudgetT.toFixed(2))
+    
 
     return kpis
 }

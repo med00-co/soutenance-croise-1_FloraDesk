@@ -182,8 +182,8 @@ export function loadKpis(plants){
     const kpis = calculateKpis(plants)
 
     kpiRef.textContent = kpis.ref
-    kpiQuantity.textContent = `${kpis.qty} unité`
-    kpiValue.textContent = `${kpis.value} MAD`
+    kpiQuantity.textContent = `${kpis.qty} ${kpis.qty > 1 ? "unités" : "unité"}`
+    kpiValue.textContent = `${kpis.value} DH`
 }
  
 
