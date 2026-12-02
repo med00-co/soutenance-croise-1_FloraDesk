@@ -12,7 +12,8 @@ const inventoryLoader = document.getElementById('inventory-loader')
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
-import { renderPlants, loadKpis } from "./render.js";
+import { renderPlants, renderKpis } from "./render.js";
+import { calculateKpis } from "./kpis.js";
 
 // =================================Functions ===================================
 
@@ -64,8 +65,9 @@ async function loadPlants () {
      try {
         SourceData.plants = await fetchPlants()
         renderPlants(SourceData.plants)
-
-        loadKpis(SourceData.plants)
+        
+        const kpis = calculateKpis(SourceData.plants)
+        renderKpis(kpis)
 
         console.log(SourceData.plants.length)
      } catch (error) {
