@@ -8,11 +8,11 @@ const sections = document.querySelectorAll('[data-page-section]')
 const inventoryError = document.getElementById('inventory-error')
 const inventoryLoader = document.getElementById('inventory-loader')
 
-const gridPlants = document.getElementById('plants-grid')
+// const gridPlants = document.getElementById('plants-grid')
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
-import { renderPlants, } from "./render.js";
+import { renderPlants, loadKpis } from "./render.js";
 
 // =================================Functions ===================================
 
@@ -65,9 +65,7 @@ async function loadPlants () {
         SourceData.plants = await fetchPlants()
         renderPlants(SourceData.plants)
 
-        renderKpiRef(SourceData.plants)
-        renderKpiQuantity(SourceData.plants)
-        renderKpiBudgetTotal(SourceData.plants)
+        loadKpis(SourceData.plants)
 
         console.log(SourceData.plants.length)
      } catch (error) {
@@ -79,41 +77,7 @@ async function loadPlants () {
      }
 }
 
-// -------------------------------------------KPIs ---------------------------------
-// -----------------------------------------------renderKpiRef(plants)
-function renderKpiRef(plants) {
-    const kpiRef = document.getElementById('kpi-refs')
-    const reference = plants.filter(plant => plant.quantity > 0)
 
-    kpiRef.textContent = reference.length
-    console.log(reference.length)
-
-}
-
-// ---------------------------------------------renderKpiQuantity(plants)
-function renderKpiQuantity(plants){
-    const kpiQuantity = document.getElementById('kpi-qty')
-    const quantity = plants.reduce(sumQuantity,0)
-    
-    console.log( quantity)
-
-    function sumQuantity (accumulator, element){
-        return  accumulator+ element.quantity
-    }
-    kpiQuantity.textContent = `${quantity} unité`
-}
-
-// -----------------------------------------renderKpiBudgetTotal(plants)
-function renderKpiBudgetTotal (plants) {
-    const kpiValue = document.getElementById('kpi-value')
-    const BudgetT = plants.reduce(getBudget , 0)
-    console.log(BudgetT)
-
-    function getBudget(accumulator , elem){
-        return accumulator + (elem.quantity * elem.price)
-    }
-    kpiValue.textContent = `${BudgetT.toFixed(2)} MAD`
-}
  
 
 

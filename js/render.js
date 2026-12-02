@@ -2,6 +2,7 @@
 const CARD_CLASSES = "group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-[#f8faf8] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-forest-900/10 motion-reduce:animate-none motion-reduce:transition-none";
 
 import { PLACEHOLDER_IMAGE, escapeHtml, formatPrice, isCriticalStock } from "./utils.js";
+import { calculateKpis } from "./kpis.js";
 
 // ================================ ICONS ============================
 const ICONS = {
@@ -172,3 +173,17 @@ export function renderPlants(array) {
     }
     
 }
+
+// -------------------------------------------KPIs ---------------------------------
+export function loadKpis(plants){
+    const kpiRef = document.getElementById('kpi-refs')
+    const kpiQuantity = document.getElementById('kpi-qty')
+    const kpiValue = document.getElementById('kpi-value')
+    const kpis = calculateKpis(plants)
+
+    kpiRef.textContent = kpis.ref
+    kpiQuantity.textContent = `${kpis.qty} unité`
+    kpiValue.textContent = `${kpis.value} MAD`
+}
+ 
+
