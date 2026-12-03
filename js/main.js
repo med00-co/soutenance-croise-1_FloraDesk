@@ -8,13 +8,13 @@ const sections = document.querySelectorAll('[data-page-section]')
 const inventoryError = document.getElementById('inventory-error')
 const inventoryLoader = document.getElementById('inventory-loader')
 
-// const gridPlants = document.getElementById('plants-grid')
+const gridPlants = document.getElementById('plants-grid')
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
 import { renderPlants, renderKpis, readFormValues , showFormErrors } from "./render.js";
 import { calculateKpis } from "./kpis.js";
-import { buildPlant , addPlant , isFormValid } from "./crud.js"
+import { buildPlant , addPlant , isFormValid, removePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
 
 // =================================Functions ===================================
@@ -56,6 +56,7 @@ const init = () => {
     navigate()
     loadPlants()
     document.getElementById('plant-form').addEventListener('submit' , handleFormSubmit)
+    gridPlants.addEventListener('click', handleGridClick)
 }
 
 init()
@@ -67,10 +68,7 @@ async function loadPlants () {
 
      try {
         SourceData.plants = await fetchPlants()
-        renderPlants(SourceData.plants)
-        
-        const kpis = calculateKpis(SourceData.plants)
-        renderKpis(kpis)
+        dry()
 
         console.log(SourceData.plants.length)
      } catch (error) {
@@ -95,12 +93,39 @@ function handleFormSubmit(event) {
     else {
         const plant = buildPlant(formObject)
         addPlant(plant)
-        renderPlants(SourceData.plants)
-        renderKpis(calculateKpis(SourceData.plants))
+        dry()
     }
     form.reset()
     window.location.hash = '#inventaire'
 
 }
 
+// ============================= DRY===============
+function dry(){
+    renderPlants(SourceData.plants)                
+    renderKpis(calculateKpis(SourceData.plants))   
+}                                                  
+// =================================================
+
+// -----------------------------------modifier and supprimer plant ---------------
+
+
+// ---------------------------------------------handleGridClick(event)
+function handleGridClick(event) {
+    const btn = event.target.closest('button[data-action]')
+    if(!btn) return ;
+    const btnAction = btn.dataset.action
+    const btnId = btn.dataset.id
+
+    const plantName = SourceData.plants.find(p => p.id === btnId).name
+    
+    if(btnAction === "delete"){
+        const confirmation = confirm(`Voulez-vous de supprimer la plante ${plantName}?`)
+        if(confirmation){
+            removePlant(btnId)
+            dry()
+        }
+    }
+
+}
 

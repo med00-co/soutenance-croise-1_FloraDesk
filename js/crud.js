@@ -29,6 +29,11 @@ export function isFormValid(erreurs) {
     return Object.values(erreurs).every(message => message === "");
 }
 
+// ------------------------------modifie /delete ----------------
+// --------------------------------removePlant(id)
+export function removePlant (id) {
+    SourceData.plants = SourceData.plants.filter((plant) => plant.id !== id )
+}
 
 
 
