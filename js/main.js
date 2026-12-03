@@ -103,7 +103,7 @@ function handleFormSubmit(event) {
     showFormErrors(erreurs)
     if (!isFormValid(erreurs)) return ;
 
-    if(idP.length === 0 || !id){
+    if( !idP){
         const plant = buildPlant(formObject)
         addPlant(plant)
         
@@ -140,7 +140,7 @@ function handleGridClick(event) {
     if(!plantX) return 
     
     if(btnAction === "delete"){
-        const confirmation = confirm(`Voulez-vous de supprimer la plante ${plantX.name}?`)
+        const confirmation = confirm(`Voulez-vous supprimer la plante ${plantX.name}?`)
         if(confirmation){
             removePlant(btnId)
             refreshUI()
