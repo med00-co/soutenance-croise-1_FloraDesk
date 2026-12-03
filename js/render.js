@@ -231,3 +231,32 @@ export function showFormErrors(erreurs) {
         }
     }
 }
+
+// ------------------------------------Modifie and delete -------------------
+// -----------------------------------fillForm(plant)
+export function fillForm(plant) {
+    document.getElementById('plant-id').value = plant.id || "";
+
+    document.getElementById('name').value = plant.name || "";
+    document.getElementById('scientificName').value = plant.scientificName || "";
+    document.getElementById('category-field').value = plant.category || "";
+    document.getElementById('exposition').value = plant.exposition || "";
+    document.getElementById('watering').value = plant.watering || "";
+    document.getElementById('quantity').value = plant.quantity ?? "";
+    document.getElementById('price').value = plant.price ?? "";
+    document.getElementById('image').value = plant.image || "";
+}
+
+// ---------------------------------setFormMode(isEdit)
+export function setFormMode(isEdit) {
+    document.getElementById('form-title').textContent = isEdit ?  "Modifier la plante" : "Ajouter une plante"
+    document.getElementById('save-btn').textContent = isEdit ? "Mettre à jour" : "Enregistrer"
+}
+
+// --------------------------------- resetFormMode()
+export function resetFormMode() {
+    document.getElementById('plant-form').reset()
+    document.getElementById('plant-id').value = ""
+    setFormMode(false)
+    showFormErrors({})
+}

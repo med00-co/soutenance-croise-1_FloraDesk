@@ -35,6 +35,14 @@ export function removePlant (id) {
     SourceData.plants = SourceData.plants.filter((plant) => plant.id !== id )
 }
 
+// ---------------------------------updatePlant(id, formObject)
+export function updatePlant(id, formObject) {
+    const index = SourceData.plants.findIndex(p => p.id === id)
+    const plantUpdated = buildPlant(formObject)
+    plantUpdated.id = id
+
+    SourceData.plants[index] = plantUpdated
+}
 
 
 

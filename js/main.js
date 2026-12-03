@@ -12,9 +12,9 @@ const gridPlants = document.getElementById('plants-grid')
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
-import { renderPlants, renderKpis, readFormValues , showFormErrors } from "./render.js";
+import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, setFormMode, resetFormMode } from "./render.js";
 import { calculateKpis } from "./kpis.js";
-import { buildPlant , addPlant , isFormValid, removePlant,  } from "./crud.js"
+import { buildPlant , addPlant , isFormValid, removePlant, updatePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
 
 // =================================Functions ===================================
@@ -57,6 +57,7 @@ const init = () => {
     loadPlants()
     document.getElementById('plant-form').addEventListener('submit' , handleFormSubmit)
     gridPlants.addEventListener('click', handleGridClick)
+    document.getElementById('cancel-btn').addEventListener('click', handleCancel)
 }
 
 init()
@@ -68,7 +69,7 @@ async function loadPlants () {
 
      try {
         SourceData.plants = await fetchPlants()
-        dry()
+        refreshUI()
 
         console.log(SourceData.plants.length)
      } catch (error) {
@@ -86,22 +87,30 @@ async function loadPlants () {
 function handleFormSubmit(event) {
     event.preventDefault()
     const form = document.getElementById('plant-form')
+    const idP = document.getElementById('plant-id')
     const formObject = readFormValues()
     const erreurs = validerForm(formObject)
     showFormErrors(erreurs)
     if (!isFormValid(erreurs)) return ;
-    else {
+
+    if(idP.length === 0 ){
         const plant = buildPlant(formObject)
         addPlant(plant)
-        dry()
+        refreshUI()
     }
-    form.reset()
+    else{
+        updatePlant(idP , formObject)
+    }
+    refreshUI()
+    resetFormMode()
+    
     window.location.hash = '#inventaire'
+    init()
 
 }
 
 // ============================= DRY===============
-function dry(){
+function refreshUI(){
     renderPlants(SourceData.plants)                
     renderKpis(calculateKpis(SourceData.plants))   
 }                                                  
@@ -117,15 +126,33 @@ function handleGridClick(event) {
     const btnAction = btn.dataset.action
     const btnId = btn.dataset.id
 
-    const plantName = SourceData.plants.find(p => p.id === btnId).name
+    const plantX = SourceData.plants.find(p => p.id === btnId)
+    if(!plantX) return 
     
     if(btnAction === "delete"){
-        const confirmation = confirm(`Voulez-vous de supprimer la plante ${plantName}?`)
+        const confirmation = confirm(`Voulez-vous de supprimer la plante ${plantX.name}?`)
         if(confirmation){
             removePlant(btnId)
-            dry()
+            refreshUI()
         }
     }
 
+    // -------------edit
+    if(btnAction === 'edit') {
+        fillForm(plantX)
+        setFormMode(true)
+        window.location.hash = "#ajout"
+        init()
+    }
+    
+    setTimeout(() => {
+            document.getElementById("name")?.focus();
+    }, 50);
 }
 
+// ---------------------handleCancel()
+function handleCancel() {
+    resetFormMode()
+    window.location.hash = '#inventaire'
+    
+}

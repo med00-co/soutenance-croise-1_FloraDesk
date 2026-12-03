@@ -3,7 +3,7 @@ export function validerForm(formObject ) {
     const scientificRegex = /^[\p{L}\d\s\-\.'×x()]{0,80}$/u;
     const quantityRegex = /^[0-9]+$/
     const priceRegex = /^(?:[1-9]\d*(?:\.\d{1,2})?|0\.(?:[1-9]\d?|0[1-9]))$/
-    const imageRegex =  /^(https?:\/\/.+\.(jpe?g|png))?$/i
+    const imageRegex = /^(https?:\/\/.+\.(jpe?g|png)(\?.*)?)?$/i;
 
     const erreurs = {}
     // --------------------nom
