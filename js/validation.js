@@ -17,8 +17,8 @@ export function validerForm(formObject ) {
 
     // ----------------------scientificName
     if (! scientificRegex.test(formObject.scientificName)){
-       erreurs.scientificName = `Le nom doit contenir entre 2 et 50 caractères et ne peut comporter que
-        des lettres, des espaces, des tirets et des apostrophes.`
+       erreurs.scientificName = `Format invalide (lettres, chiffres, espaces,
+        .-×() autorisés, 0 à 80 caractères)`;
     }
     else {
         erreurs.scientificName = ""

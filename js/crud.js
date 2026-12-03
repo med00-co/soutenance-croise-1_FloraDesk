@@ -38,6 +38,8 @@ export function removePlant (id) {
 // ---------------------------------updatePlant(id, formObject)
 export function updatePlant(id, formObject) {
     const index = SourceData.plants.findIndex(p => p.id === id)
+    if (index === -1 ) return ;
+    
     const plantUpdated = buildPlant(formObject)
     plantUpdated.id = id
 

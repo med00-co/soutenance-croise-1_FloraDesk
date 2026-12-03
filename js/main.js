@@ -9,6 +9,8 @@ const inventoryError = document.getElementById('inventory-error')
 const inventoryLoader = document.getElementById('inventory-loader')
 
 const gridPlants = document.getElementById('plants-grid')
+
+let previousPage = getPageFromHash();
 // ================= Import ================
 import {  fetchPlants,  } from "./api.js"
 import { SourceData, } from "./state.js"
@@ -20,7 +22,7 @@ import { validerForm } from "./validation.js"
 // =================================Functions ===================================
 
 // ---------------------------------------------------getPageFromHash()
-const getPageFromHash = () => {
+function getPageFromHash  ()  {
     const page = window.location.hash.slice(1)
     return PAGES.includes(page) ? page : DEFAULT_PAGE
 }
@@ -45,10 +47,18 @@ const updateActiveLink = (pageName) => {
 
 // ----------------------------------------------------navigate()
 const navigate = () => {
-    const curPage = getPageFromHash()
-    showPage(curPage)
-    updateActiveLink(curPage)
-}
+    const curPage = getPageFromHash();
+
+    //  quitter la page d'ajout 
+    if (previousPage === "ajout" && curPage !== "ajout") {
+        resetFormMode();     
+    }
+
+    showPage(curPage);
+    updateActiveLink(curPage);
+
+    previousPage = curPage;  
+};
 
 // -------------------------------------------------------init()
 const init = () => {
