@@ -12,12 +12,13 @@ const gridPlants = document.getElementById('plants-grid')
 
 let previousPage = getPageFromHash();
 // ================= Import ================
-import {  fetchPlants,  } from "./api.js"
+import {  fetchCoordinates, fetchPlants, fetchWeather,  } from "./api.js"
 import { SourceData, } from "./state.js"
-import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, setFormMode, resetFormMode } from "./render.js";
+import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, setFormMode, resetFormMode, clearWeatherError, setWeatherLoading, renderWeather, showWeatherError } from "./render.js";
 import { calculateKpis } from "./kpis.js";
 import { buildPlant , addPlant , isFormValid, removePlant, updatePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
+import { getWeatherAdvice } from "./weather.js"
 
 // =================================Functions ===================================
 
@@ -68,6 +69,10 @@ const init = () => {
     document.getElementById('plant-form').addEventListener('submit' , handleFormSubmit)
     gridPlants.addEventListener('click', handleGridClick)
     document.getElementById('cancel-btn').addEventListener('click', handleCancel)
+    document.getElementById('weather-btn').addEventListener('click', handleWeatherSearch)
+    document.getElementById('city').addEventListener('keydown', (e)=>{
+        e.key = "Enter"
+    })
 }
 
 init()
@@ -166,4 +171,36 @@ function handleCancel() {
     resetFormMode()
     window.location.hash = '#inventaire'
     
+}
+
+// ----------------------------- Weather -------------------------------
+// -----------------------------------------handleWeatherSearch()
+async function handleWeatherSearch(){
+    const city = document.getElementById('city').value.trim()
+    if(!city) return ;
+    clearWeatherError()
+    setWeatherLoading(true)
+
+    try {
+        const coordinates = await fetchCoordinates(city)
+        const weather = await fetchWeather(coordinates.latitude , coordinates.longitude)
+        const advice = getWeatherAdvice(
+            weather.current.temperature_2m,
+            weather.current.precipitation,
+            weather.current.wind_speed_10m
+        )
+
+        renderWeather(coordinates.name , weather, advice)
+    }catch (error) {
+        console.log(error)
+
+        if (error.message === "Ville introuvable"){
+            showWeatherError("Ville introuvable")
+        }else {
+            showWeatherError('Impossible de récupérer la météo , vérifiier votre connexion.')
+        }
+    }finally {
+        setWeatherLoading(false)
+    }
+
 }
