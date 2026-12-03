@@ -260,3 +260,55 @@ export function resetFormMode() {
     setFormMode(false)
     showFormErrors({})
 }
+
+// -------------------------------- Weather -------------------------
+// -------------------------------------------setWeatherLoading(isLoading)
+export function setWeatherLoading(isLoading) {
+    const weatherLoad = document.getElementById('weather-loader')
+    const weatherBtn = document.getElementById('weather-btn')
+
+    if(isLoading){
+       weatherLoad.hidden = false
+       weatherBtn.disabled = true
+    }else{
+        weatherLoad.hidden = true
+        weatherBtn.disabled = false
+    }
+}
+// ----------------------------------------showWeatherError(message)
+export function showWeatherError(message) {
+    const weatherError = document.getElementById('weather-error')
+    weatherError.textContent = message
+    weatherError.hidden = false
+}
+
+// ---------------------------------------clearWeatherError()
+export function clearWeatherError() {
+    const weatherError = document.getElementById('weather-error')
+    weatherError.textContent = ""
+    weatherError.hidden = true
+}
+
+// -----------------------------renderWeather(cityName, weather, advice)
+export function renderWeather(cityName, weather, advice) {
+    const { current, current_units } = weather;
+
+    
+    const temperature = Math.round(current.temperature_2m);
+    const tempUnit = current_units.temperature_2m;
+
+    
+    const windSpeed = current.wind_speed_10m ?? 0;
+    const windUnit = current_units.wind_speed_10m ?? "km/h";
+
+    const precipitation = current.precipitation ?? 0;
+    const precipUnit = current_units.precipitation ?? "mm";
+
+    // n3mrhom hnaya
+    document.getElementById('temp').textContent = `${cityName} · ${temperature} ${tempUnit}`;
+    
+    document.getElementById('wind-rain').textContent = 
+        `Vent : ${windSpeed} ${windUnit} · Pluie : ${precipitation} ${precipUnit}`;
+    
+    document.getElementById('advice').textContent = advice;
+}
