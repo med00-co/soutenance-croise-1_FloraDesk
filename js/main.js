@@ -87,16 +87,16 @@ async function loadPlants () {
 function handleFormSubmit(event) {
     event.preventDefault()
     const form = document.getElementById('plant-form')
-    const idP = document.getElementById('plant-id')
+    const idP = document.getElementById('plant-id').value
     const formObject = readFormValues()
     const erreurs = validerForm(formObject)
     showFormErrors(erreurs)
     if (!isFormValid(erreurs)) return ;
 
-    if(idP.length === 0 ){
+    if(idP.length === 0 || !id){
         const plant = buildPlant(formObject)
         addPlant(plant)
-        refreshUI()
+        
     }
     else{
         updatePlant(idP , formObject)
@@ -105,7 +105,7 @@ function handleFormSubmit(event) {
     resetFormMode()
     
     window.location.hash = '#inventaire'
-    init()
+    
 
 }
 
@@ -142,12 +142,13 @@ function handleGridClick(event) {
         fillForm(plantX)
         setFormMode(true)
         window.location.hash = "#ajout"
-        init()
+
+        setTimeout(() => {
+            document.getElementById("name")?.focus();
+        }, 50); 
     }
     
-    setTimeout(() => {
-            document.getElementById("name")?.focus();
-    }, 50);
+    
 }
 
 // ---------------------handleCancel()
