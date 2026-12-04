@@ -70,8 +70,10 @@ const init = () => {
     gridPlants.addEventListener('click', handleGridClick)
     document.getElementById('cancel-btn').addEventListener('click', handleCancel)
     document.getElementById('weather-btn').addEventListener('click', handleWeatherSearch)
+
     document.getElementById('city').addEventListener('keydown', (e)=>{
-        e.key = "Enter"
+        if (e.key === "Enter") handleWeatherSearch()
+        
     })
 }
 
@@ -101,7 +103,7 @@ async function loadPlants () {
 // ---------------------------------handleFormSubmit(event)
 function handleFormSubmit(event) {
     event.preventDefault()
-    const form = document.getElementById('plant-form')
+    
     const idP = document.getElementById('plant-id').value
     const formObject = readFormValues()
     const erreurs = validerForm(formObject)
@@ -176,14 +178,24 @@ function handleCancel() {
 // ----------------------------- Weather -------------------------------
 // -----------------------------------------handleWeatherSearch()
 async function handleWeatherSearch(){
+
+    document.getElementById('weather-result').hidden = true;
+
     const city = document.getElementById('city').value.trim()
-    if(!city) return ;
+    if(!city){
+        showWeatherError('Entrer une ville avant de rechercher .')
+        return
+    }  ;
     clearWeatherError()
     setWeatherLoading(true)
 
     try {
         const coordinates = await fetchCoordinates(city)
+        console.log("coords:", coordinates)
+
         const weather = await fetchWeather(coordinates.latitude , coordinates.longitude)
+        console.log("weather:", weather) 
+
         const advice = getWeatherAdvice(
             weather.current.temperature_2m,
             weather.current.precipitation,
@@ -204,3 +216,11 @@ async function handleWeatherSearch(){
     }
 
 }
+
+// ---------------------------------- villes rapides 
+document.getElementById('weather-cities').addEventListener('click' , (e) => {
+    const btn = e.target.closest('[data-city]')
+    if(!btn) return ;
+    document.getElementById('city').value = btn.dataset.city
+    handleWeatherSearch()
+})

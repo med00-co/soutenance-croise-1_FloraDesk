@@ -37,42 +37,67 @@
   --color-alert-100: #fdecea;
   --color-alert-600: #d6453d;
 
+  /* ===== Animation existante ===== */
   --animate-fade-up: fade-up 0.5s ease-out both;
 
   @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ============================================================
+     🆕 Animations MÉTÉO (widget animé & centré)
+     ============================================================ */
+  --animate-float:      float 5s ease-in-out infinite;
+  --animate-drift:      drift 7s ease-in-out infinite;
+  --animate-spin-slow:  spin-slow 22s linear infinite;
+  --animate-drop:       drop 1.3s ease-in infinite;
+  --animate-flash:      flash 2.8s ease-in-out infinite;
+
+  /* Flottement vertical doux (soleil, orbes, icône feuille, humeur) */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  /* Dérive horizontale (brouillard, vent, orbe déco) */
+  @keyframes drift {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(12px); }
+  }
+
+  /* Rotation lente (rayons du soleil) */
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Chute (gouttes de pluie / flocons) */
+  @keyframes drop {
+    0%   { transform: translateY(-4px); opacity: 0; }
+    25%  { opacity: 1; }
+    100% { transform: translateY(12px); opacity: 0; }
+  }
+
+  /* Double éclair (orage) */
+  @keyframes flash {
+    0%, 38%, 42%, 58%, 62%, 100% { opacity: 1; }
+    40%, 60%                       { opacity: 0.2; }
   }
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-leaf-500);
-    outline-offset: 2px;
-  }
-  ::selection {
-    background: var(--color-lime-400);
-    color: var(--color-forest-950);
-  }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--color-leaf-500); outline-offset: 2px; }
+  ::selection { background: var(--color-lime-400); color: var(--color-forest-950); }
 }
 
 /* ---------- Décorations SVG (utilitaires réutilisables) ---------- */
 
-/* Motif de feuilles très discret pour le fond de page */
 @utility bg-leaves {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232b8a4a' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M20 40c0-14 10-24 24-26 0 14-10 24-24 26z'/%3E%3Cpath d='M20 40l16-16'/%3E%3Cpath d='M80 100c0-14 10-24 24-26 0 14-10 24-24 26z'/%3E%3Cpath d='M80 100l16-16'/%3E%3Ccircle cx='96' cy='24' r='2'/%3E%3Ccircle cx='28' cy='92' r='2'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Petite icône feuille pour les titres */
 @utility icon-leaf {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23e3f3e6'/%3E%3Cpath d='M13 35c0-13 9-21 22-22 0 13-9 21-22 22z' fill='%232b8a4a'/%3E%3Cpath d='M13 35l13-13' stroke='%23e3f3e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-size: contain;
@@ -80,29 +105,22 @@
   background-position: center;
 }
 
-/* Vague sous le header (couleur forest-900) */
 @utility wave-bottom {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V14C1200 42 960 42 720 24S240 -4 0 18Z' fill='%2314301f'/%3E%3C/svg%3E");
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 
-/* Vague au-dessus du footer */
 @utility wave-top {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40H1440V26C1200 -2 960 -2 720 16S240 44 0 22Z' fill='%2314301f'/%3E%3C/svg%3E");
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 
-/* ---------------------------------------------------------------- */
-
 @layer utilities {
-  /* Soft drop shadow for plant images */
   .plant-image-shadow {
     filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.05));
   }
-  
-  /* Smooth tooltip reveal */
   .tooltip-container:hover .tooltip-text {
     opacity: 1;
     visibility: visible;
@@ -138,7 +156,6 @@
   80%      { transform: translateX(3px); }
 }
 
-/* Staggered entrance of each field */
 #plant-form .field {
   animation: plant-fade-up .45s cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -151,22 +168,18 @@
 #plant-form .field:nth-child(7) { animation-delay: .27s; }
 #plant-form .field:nth-child(8) { animation-delay: .31s; }
 
-/* Image preview pops in when it becomes visible */
 #plant-preview-img:not([hidden]) {
   animation: plant-pop .35s cubic-bezier(.22, 1, .36, 1) both;
 }
 
-/* Hide the fallback leaf icon when an image is shown */
 #plant-preview-img:not([hidden]) + #plant-preview-empty {
   display: none;
 }
 
-/* Optional: your existing JS can toggle this class on invalid submit */
 #plant-form.is-shaking {
   animation: plant-shake .35s ease-in-out;
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   #plant-form .field,
   #plant-preview-img:not([hidden]),

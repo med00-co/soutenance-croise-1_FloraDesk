@@ -35,7 +35,7 @@ export async function fetchCoordinates(city) {
         throw new Error("Ville introuvable")
     }
 
-    const result = data.result[0]
+    const result = data.results[0]
 
     return {
         name: result.name,
@@ -46,9 +46,10 @@ export async function fetchCoordinates(city) {
 }
 
 // -------------------------------------------fetchWeather(latitude , longitude)
-export async function fetchWeather(latitude , longitude) {
-    const url = `${WEATHER_API}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
-
+export async function fetchWeather(latitude, longitude) {
+    const url = `${WEATHER_API}?latitude=${latitude}&longitude=${longitude}` +
+                `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation` +
+                `&timezone=auto`;
     const response = await fetch(url)
     if(!response.ok) {
         throw new Error('Erreur lors la récupération de la météo')

@@ -36,18 +36,195 @@
     <section id="accueil" data-page-section class="space-y-8">
       <h2 class="flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-forest-900 before:size-9 before:shrink-0 before:icon-leaf">Tableau de bord</h2>
 
-      <section id="weather" aria-labelledby="weather-title" class="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-forest-800 to-leaf-600 p-6 text-white shadow-xl shadow-forest-900/20 before:pointer-events-none before:absolute before:-right-10 before:-top-10 before:-z-10 before:size-44 before:rounded-full before:bg-sun-400/30 after:pointer-events-none after:absolute after:-bottom-16 after:right-24 after:-z-10 after:size-40 after:rounded-full after:bg-lime-400/15 md:p-8">
-        <h3 id="weather-title" class="mb-4 font-display text-xl font-semibold text-lime-400">Météo de la pépinière</h3>
-        <label for="city" class="mb-1 block text-sm font-medium text-leaf-100">Ville</label>
-        <input type="text" id="city" placeholder="ex: Rabat.." class="w-full max-w-sm rounded-xl border border-transparent bg-white px-3.5 py-2.5 text-ink-900 placeholder:text-ink-500 focus:border-lime-400 focus:outline-none focus:ring-4 focus:ring-lime-400/30">
-        <button type="button" id="weather-btn" class="mt-3 ml-3 rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-forest-950 shadow-sm transition hover:bg-lime-300 active:translate-y-px">Afficher la météo</button>
+      <!-- ========== MÉTÉO (design animé & centré) ========== -->
+      <section id="weather" aria-labelledby="weather-title" data-condition="idle"
+        class="group relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-forest-800 via-forest-900 to-leaf-600 p-6 text-white shadow-xl shadow-forest-900/25 md:p-10
+        data-[condition=sunny]:from-sky-700 data-[condition=sunny]:via-sky-600 data-[condition=sunny]:to-sky-500
+        data-[condition=cloudy]:from-slate-700 data-[condition=cloudy]:via-slate-600 data-[condition=cloudy]:to-slate-500
+        data-[condition=rain]:from-slate-800 data-[condition=rain]:via-slate-700 data-[condition=rain]:to-blue-800
+        data-[condition=storm]:from-slate-900 data-[condition=storm]:via-slate-800 data-[condition=storm]:to-indigo-800
+        data-[condition=snow]:from-sky-800 data-[condition=snow]:via-sky-700 data-[condition=snow]:to-slate-600
+        data-[condition=fog]:from-zinc-700 data-[condition=fog]:via-zinc-600 data-[condition=fog]:to-zinc-500">
 
-        <div id="weather-loader" aria-live="polite" hidden class="mt-4 animate-pulse text-lime-300">Chargement…</div>
-        <div id="weather-error" aria-live="assertive" hidden class="mt-4 rounded-xl border border-alert-600/40 bg-alert-100 px-3.5 py-2.5 text-alert-600"></div>
-        <div id="weather-result" aria-live="polite" class="mt-5 space-y-1">
-          <p id="temp" class="font-mono text-5xl text-lime-400"></p>
-          <p id="wind-rain" class="text-leaf-100"></p>
-          <p id="advice" class="mt-3 border-l-2 border-lime-400 pl-3 italic text-white/90 empty:hidden"></p>
+        <!-- ===== Décor animé (bulles lumineuses) ===== -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div class="absolute -right-16 -top-20 size-56 animate-float rounded-full bg-sun-400/25 blur-2xl motion-reduce:animate-none"></div>
+          <div class="absolute -bottom-24 -left-16 size-64 animate-float rounded-full bg-lime-400/15 blur-2xl [animation-delay:-2.5s] motion-reduce:animate-none"></div>
+          <div class="absolute left-1/2 top-1/3 size-44 animate-drift rounded-full bg-white/10 blur-2xl motion-reduce:animate-none"></div>
+          <div class="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]"></div>
+        </div>
+
+        <!-- ===== En-tête ===== -->
+        <div class="flex flex-col items-center gap-2 text-center">
+          <span class="inline-flex items-center gap-2 rounded-full bg-black/25 px-3 py-1 text-xs font-medium ring-1 ring-inset ring-white/20">
+            <span class="size-2 animate-pulse rounded-full bg-lime-300 motion-reduce:animate-none" aria-hidden="true"></span>
+            Météo actuelle
+          </span>
+
+          <h3 id="weather-title" class="flex items-center justify-center gap-2 font-display text-2xl font-semibold text-lime-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 shrink-0 animate-float motion-reduce:animate-none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </svg>
+            Météo de la pépinière
+          </h3>
+
+          <p class="max-w-md text-sm text-leaf-100/80">
+            Recherchez une ville pour obtenir la météo du jour et un conseil d’entretien adapté à vos plantes.
+          </p>
+        </div>
+
+        <!-- ===== Recherche ===== -->
+        <div class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div class="relative w-full sm:max-w-sm">
+            <label for="city" class="sr-only">Ville</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-500" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="text" id="city" placeholder="ex : Rabat, Safi…" autocomplete="off"
+              class="w-full rounded-xl border border-transparent bg-white py-2.5 pl-11 pr-3.5 text-ink-900 placeholder:text-ink-500 focus:border-lime-400 focus:outline-none focus:ring-4 focus:ring-lime-400/30">
+          </div>
+
+          <button type="button" id="weather-btn"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-forest-950 shadow-sm transition hover:bg-lime-300 hover:shadow-md active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60">
+            Afficher la météo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- ===== Villes rapides ===== -->
+        <div id="weather-cities" class="mt-3 flex flex-wrap justify-center gap-2">
+          <button type="button" data-city="Safi" class="rounded-full bg-black/20 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/10 transition hover:-translate-y-0.5 hover:bg-black/35">Safi</button>
+          <button type="button" data-city="Rabat" class="rounded-full bg-black/20 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/10 transition hover:-translate-y-0.5 hover:bg-black/35">Rabat</button>
+          <button type="button" data-city="Casablanca" class="rounded-full bg-black/20 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/10 transition hover:-translate-y-0.5 hover:bg-black/35">Casablanca</button>
+          <button type="button" data-city="Marrakech" class="rounded-full bg-black/20 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/10 transition hover:-translate-y-0.5 hover:bg-black/35">Marrakech</button>
+          <button type="button" data-city="Agadir" class="rounded-full bg-black/20 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/10 transition hover:-translate-y-0.5 hover:bg-black/35">Agadir</button>
+        </div>
+
+        <!-- ===== État initial ===== -->
+        <p class="mx-auto mt-6 hidden max-w-md text-center text-leaf-100 group-data-[condition=idle]:block">
+          Choisissez une ville pour voir la météo de votre pépinière et le conseil d’entretien du jour.
+        </p>
+
+        <!-- ===== Chargement ===== -->
+        <div id="weather-loader" aria-live="polite" hidden class="mt-6">
+          <div class="flex items-center justify-center gap-3 text-leaf-100">
+            <span class="size-5 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none" aria-hidden="true"></span>
+            Chargement de la météo…
+          </div>
+        </div>
+
+        <!-- ===== Erreur ===== -->
+        <div id="weather-error" aria-live="assertive" hidden
+          class="mx-auto mt-6 max-w-md rounded-xl border border-alert-600/40 bg-alert-100 px-3.5 py-2.5 text-center text-alert-600"></div>
+
+        <!-- ===== Résultat ===== -->
+        <div id="weather-result" aria-live="polite" hidden class="mt-8 animate-fade-up motion-reduce:animate-none">
+          <div class="flex flex-col items-center text-center">
+
+            <!-- Icône animée selon la condition -->
+            <div class="relative grid size-36 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-inset ring-white/25 backdrop-blur-sm md:size-44">
+
+              <!-- Soleil -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=sunny]:grid">
+                <svg viewBox="0 0 64 64" class="size-full animate-spin-slow drop-shadow-[0_0_14px_rgba(252,211,77,0.7)] motion-reduce:animate-none">
+                  <circle cx="32" cy="32" r="12" fill="#fcd34d" />
+                  <path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"
+                    stroke="#fcd34d" stroke-width="3" stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+
+              <!-- Nuageux -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=cloudy]:grid">
+                <svg viewBox="0 0 64 64" class="size-full">
+                  <g transform="translate(14 -8) scale(.7)" fill="#94a3b8">
+                    <g class="animate-float [animation-delay:-3s] motion-reduce:animate-none">
+                      <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                    </g>
+                  </g>
+                  <g transform="translate(0 6)" fill="#e2e8f0">
+                    <g class="animate-float motion-reduce:animate-none">
+                      <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Pluie -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=rain]:grid">
+                <svg viewBox="0 0 64 64" class="size-full">
+                  <g transform="translate(0 -6)" fill="#cbd5e1">
+                    <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                  </g>
+                  <g stroke="#93c5fd" stroke-width="3" stroke-linecap="round">
+                    <line x1="26" y1="46" x2="24" y2="52" class="animate-drop motion-reduce:animate-none" />
+                    <line x1="36" y1="46" x2="34" y2="52" class="animate-drop [animation-delay:0.35s] motion-reduce:animate-none" />
+                    <line x1="46" y1="46" x2="44" y2="52" class="animate-drop [animation-delay:0.7s] motion-reduce:animate-none" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Orage -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=storm]:grid">
+                <svg viewBox="0 0 64 64" class="size-full">
+                  <g transform="translate(0 -8)" fill="#94a3b8">
+                    <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                  </g>
+                  <path d="M35 36l-9 13h6l-3 11 12-16h-7z" fill="#fde047" class="animate-flash motion-reduce:animate-none" />
+                </svg>
+              </div>
+
+              <!-- Neige -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=snow]:grid">
+                <svg viewBox="0 0 64 64" class="size-full">
+                  <g transform="translate(0 -6)" fill="#e2e8f0">
+                    <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                  </g>
+                  <g fill="#ffffff">
+                    <circle cx="26" cy="48" r="2.5" class="animate-drop [animation-duration:2.4s] motion-reduce:animate-none" />
+                    <circle cx="36" cy="48" r="2.5" class="animate-drop [animation-delay:0.8s] [animation-duration:2.4s] motion-reduce:animate-none" />
+                    <circle cx="46" cy="48" r="2.5" class="animate-drop [animation-delay:1.6s] [animation-duration:2.4s] motion-reduce:animate-none" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Brouillard -->
+              <div class="absolute inset-0 hidden place-items-center p-4 group-data-[condition=fog]:grid">
+                <svg viewBox="0 0 64 64" class="size-full">
+                  <g transform="translate(0 -4)" fill="#e2e8f0">
+                    <circle cx="24" cy="38" r="9" /><circle cx="36" cy="32" r="12" /><circle cx="46" cy="39" r="8" /><rect x="24" y="38" width="22" height="9" />
+                  </g>
+                  <g stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" fill="none">
+                    <path d="M14 52h36" class="animate-drift motion-reduce:animate-none" />
+                    <path d="M20 58h30" class="animate-drift [animation-delay:-2s] motion-reduce:animate-none" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Ville / température / condition -->
+            <p id="weather-city" class="mt-4 font-display text-lg font-semibold text-leaf-100 empty:hidden"></p>
+            <p id="temp" class="mt-1 font-mono text-6xl leading-none tabular-nums text-white drop-shadow-lg md:text-7xl"></p>
+            <p id="weather-condition" class="mt-2 text-base font-medium capitalize text-white/85 empty:hidden"></p>
+
+            <!-- Vent + pluie -->
+            <p id="wind-rain"
+              class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-full bg-black/25 px-4 py-2 text-sm text-leaf-100 ring-1 ring-inset ring-white/15 empty:hidden"></p>
+
+            <!-- Conseil d'entretien -->
+            <div class="mt-5 flex w-full max-w-xl items-start gap-3 rounded-2xl bg-black/25 p-4 text-left ring-1 ring-inset ring-white/10 backdrop-blur-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="mt-0.5 size-6 shrink-0 animate-float text-lime-300 motion-reduce:animate-none" aria-hidden="true">
+                <path d="M4 20c0-8 6-14 16-16 0 10-6 16-14 16H4Z" /><path d="M4 20c4-4 8-6 12-8" />
+              </svg>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-lime-300">Conseil d’entretien</p>
+                <p id="advice" class="mt-0.5 text-white empty:hidden"></p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -78,7 +255,12 @@
 
         <label for="category" class="mt-2 text-sm font-medium text-ink-700 md:mt-0">Catégorie</label>
         <select id="category" class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20">
-          <option value="all">Toutes</option>
+            <option value="all">Toutes</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
         </select>
 
         <label for="sort" class="mt-2 text-sm font-medium text-ink-700 md:mt-0">Trier par</label>
@@ -193,7 +375,7 @@
             <select id="watering" name="watering" required
                     class="w-full rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
             <option value="">Choisir…</option>
-            <option>Rare</option>
+            <option>Faible</option>
             <option>Modéré</option>
             <option>Fréquent</option>
             </select>

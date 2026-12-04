@@ -43,7 +43,7 @@ function createPlantImage(plant) {
 }
 
 // --------------------------------------------------createCareStats(plant)
-// UX FIX: Information is now permanently visible, no clicks or hovers required
+
 function createCareStats(plant) {
   return `
     <div class="grid grid-cols-3 gap-1 border-b border-gray-200 bg-white/50 px-2 py-4 text-center">
@@ -290,25 +290,58 @@ export function clearWeatherError() {
 }
 
 // -----------------------------renderWeather(cityName, weather, advice)
+// -----------------------------renderWeather(cityName, weather, advice)
 export function renderWeather(cityName, weather, advice) {
     const { current, current_units } = weather;
 
-    
-    const temperature = Math.round(current.temperature_2m);
-    const tempUnit = current_units.temperature_2m;
-
-    
-    const windSpeed = current.wind_speed_10m ?? 0;
-    const windUnit = current_units.wind_speed_10m ?? "km/h";
-
+    const temperature   = Math.round(current.temperature_2m);
+    const tempUnit      = current_units.temperature_2m;
+    const windSpeed     = current.wind_speed_10m ?? 0;
+    const windUnit      = current_units.wind_speed_10m ?? "km/h";
     const precipitation = current.precipitation ?? 0;
-    const precipUnit = current_units.precipitation ?? "mm";
+    const precipUnit    = current_units.precipitation ?? "mm";
+    const humidity      = current.relative_humidity_2m ?? 0;
+    const humidityUnit  = current_units.relative_humidity_2m ?? "%";
+    const weatherCode   = current.weather_code ?? 0;
 
-    // n3mrhom hnaya
-    document.getElementById('temp').textContent = `${cityName} · ${temperature} ${tempUnit}`;
+    // 1) Ville + état du ciel
+    document.getElementById('weather-city').textContent = cityName;
+    document.getElementById('weather-condition').textContent = labelFromCode(weatherCode);
+
+    // 2) Température
+    document.getElementById('temp').textContent = `${temperature}${tempUnit}`;
+
+    // 3) Les 3 indicateurs (séparés maintenant)
+    document.getElementById('wind-rain').textContent     = `${windSpeed} ${windUnit} -- ${precipitation} ${precipUnit} -- ${humidity}${humidityUnit}`;
     
-    document.getElementById('wind-rain').textContent = 
-        `Vent : ${windSpeed} ${windUnit} · Pluie : ${precipitation} ${precipUnit}`;
-    
+
+    // 4) Conseil d'entretien
     document.getElementById('advice').textContent = advice;
+
+    // 5) Afficher la carte + changer l'icône / le fond
+    document.getElementById('weather-result').hidden = false;
+    document.getElementById('weather').dataset.condition = conditionFromCode(weatherCode);
+}
+
+// ---------- helpers (codes WMO) ----------
+function labelFromCode(code) {
+    if (code === 0) return "Ciel dégagé";
+    if (code <= 3)  return "Nuageux";
+    if (code <= 48) return "Brouillard";
+    if (code <= 67) return "Pluie";
+    if (code <= 77) return "Neige";
+    if (code <= 82) return "Averses";
+    if (code <= 86) return "Averses de neige";
+    return "Orage";
+}
+
+function conditionFromCode(code) {
+    if (code === 0) return "sunny";
+    if (code <= 3)  return "cloudy";
+    if (code <= 48) return "fog";
+    if (code <= 67) return "rain";
+    if (code <= 77) return "snow";
+    if (code <= 82) return "rain";
+    if (code <= 86) return "snow";
+    return "storm";
 }
