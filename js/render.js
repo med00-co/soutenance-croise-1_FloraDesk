@@ -1,16 +1,18 @@
 // ======================= CONSTANTES =============================
-const CARD_CLASSES = "group relative flex animate-fade-up flex-col rounded-2xl p-2 shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/40 motion-reduce:animate-none motion-reduce:transition-none";
+const CARD_CLASSES = "group relative flex min-h-[27rem] animate-fade-up flex-col rounded-2xl border-2 bg-leaves p-3 shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/25 motion-reduce:animate-none motion-reduce:transition-none";
 
-const CRITICAL_CARD_CLASSES = "ring-4 ring-alert-600/60";
+const CRITICAL_CARD_CLASSES = "ring-4 ring-alert-600/50";
+
+const LEAF_BADGE = `<svg viewBox="0 0 48 48" class="absolute inset-0 size-full fill-current" aria-hidden="true"><path d="M24 3C12 6 5 16 6 28c1 10 9 17 18 17s17-7 18-17C43 16 36 6 24 3z"/><path d="M24 9v33M24 22l-8-6M24 30l-9-6M24 22l8-6M24 30l9-6" fill="none" stroke="white" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
 const FRAME_THEMES = {
-  "Aromatique": "bg-linear-to-br from-emerald-700 via-emerald-500 to-lime-600",
-  "Plante d'intérieur": "bg-linear-to-br from-teal-800 via-teal-600 to-cyan-600",
-  "Arbre fruitier": "bg-linear-to-br from-orange-700 via-amber-500 to-yellow-600",
-  "Succulente": "bg-linear-to-br from-lime-700 via-lime-500 to-green-600",
-  "Plante ornementale": "bg-linear-to-br from-fuchsia-800 via-pink-600 to-purple-700"
+  "Aromatique":         { paper: "bg-emerald-50", border: "border-emerald-300", ribbon: "bg-emerald-600", splash: "bg-emerald-300/60", splash2: "bg-lime-200/70" },
+  "Plante d'intérieur": { paper: "bg-teal-50",    border: "border-teal-300",    ribbon: "bg-teal-600",    splash: "bg-teal-300/60",    splash2: "bg-cyan-200/70" },
+  "Arbre fruitier":     { paper: "bg-amber-50",   border: "border-amber-300",   ribbon: "bg-orange-500",  splash: "bg-orange-300/60",  splash2: "bg-yellow-200/70" },
+  "Succulente":         { paper: "bg-lime-50",    border: "border-lime-300",    ribbon: "bg-lime-600",    splash: "bg-lime-300/60",    splash2: "bg-green-200/70" },
+  "Plante ornementale": { paper: "bg-pink-50",    border: "border-pink-300",    ribbon: "bg-fuchsia-600", splash: "bg-pink-300/60",    splash2: "bg-purple-200/70" }
 };
-const DEFAULT_FRAME = "bg-linear-to-br from-gray-700 via-gray-500 to-gray-600";
+const DEFAULT_FRAME = { paper: "bg-stone-50", border: "border-stone-300", ribbon: "bg-stone-500", splash: "bg-stone-300/60", splash2: "bg-stone-200/70" };
 
 import { PLACEHOLDER_IMAGE, escapeHtml, formatPrice, isCriticalStock } from "./utils.js";
 
@@ -44,47 +46,58 @@ function getFrameTheme(plant) {
 
 // ------------------------------------------------------createCriticalBadge()
 function createCriticalBadge() {
-  return `<span class="absolute left-2 top-2 z-20 animate-pulse rounded-full bg-alert-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-md">Stock critique</span>`;
+  return `<span class="absolute bottom-0 left-1/2 z-20 -translate-x-1/2 animate-pulse whitespace-nowrap rounded-full bg-alert-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-md">Stock critique</span>`;
 }
 
-// -----------------------------------------------------createCardHeader(plant, careLevel)
-function createCardHeader(plant, careLevel) {
+// -----------------------------------------------------createCardHeader(plant, theme)
+function createCardHeader(plant, theme) {
+  const leafColor = isCriticalStock(plant) ? "text-alert-600" : "text-leaf-600";
   return `
-    <div class="flex items-center justify-between gap-2 rounded-md bg-linear-to-b from-white to-gray-200 px-2.5 py-1.5 shadow-inner ring-1 ring-black/20">
-      <h3 class="truncate font-display text-[15px] font-bold uppercase leading-tight tracking-wide text-forest-950">${escapeHtml(plant.name)}</h3>
-      <span class="grid size-7 shrink-0 place-items-center rounded-full bg-linear-to-br from-leaf-500 to-forest-900 shadow ring-2 ring-white [&>svg]:size-4 [&>svg]:text-white">${ICONS.leaf}</span>
-    </div>
-    <div class="mt-1.5 flex items-center justify-between px-1">
-      <span class="rounded-full ${careLevel.color} px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.15em] text-white shadow-sm">${careLevel.label}</span>
-      <span role="img" aria-label="Niveau ${careLevel.label}" class="text-sm leading-none tracking-tight text-sun-400 drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">${"★".repeat(careLevel.stars)}</span>
+    <div class="flex items-start gap-2">
+      <div class="${theme.ribbon} grid h-12 w-9 shrink-0 place-items-start justify-items-center pt-2 shadow-md [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)] [&>svg]:size-5 [&>svg]:text-white">${ICONS.leaf}</div>
+
+      <div class="min-w-0 flex-1 pt-0.5 text-center">
+        <div class="flex justify-center gap-1.5 [&>svg]:size-3.5">${ICONS.sun}${ICONS.water}</div>
+        <h3 class="mt-0.5 line-clamp-2 font-display text-base font-bold uppercase leading-tight text-forest-900">${escapeHtml(plant.name)}</h3>
+        <p class="truncate text-[11px] italic text-ink-500 empty:hidden">${escapeHtml(plant.scientificName)}</p>
+      </div>
+
+      <div class="flex shrink-0 flex-col items-center gap-1">
+        <div class="relative grid size-12 place-items-center drop-shadow-md ${leafColor}" title="En stock : ${plant.quantity}" aria-label="En stock : ${plant.quantity}">
+          ${LEAF_BADGE}
+          <span class="relative font-display text-lg font-bold leading-none text-white">${plant.quantity}</span>
+        </div>
+        <div class="grid size-10 place-items-center rounded-full bg-linear-to-br from-yellow-200 via-sun-400 to-amber-600 font-mono text-xs font-bold text-forest-950 shadow-md ring-2 ring-white" title="${formatPrice(plant.price)}" aria-label="Prix : ${formatPrice(plant.price)}">${Math.round(plant.price)}</div>
+      </div>
     </div>`;
 }
 
-// -----------------------------------------------------createPlantImage(plant)
-function createPlantImage(plant) {
+// -----------------------------------------------------createPlantImage(plant, theme)
+function createPlantImage(plant, theme) {
   const src = escapeHtml(plant.image || PLACEHOLDER_IMAGE);
   const alt = escapeHtml(plant.name);
   return `
-    <div class="relative mt-1.5 aspect-4/3 overflow-hidden rounded-sm border-2 border-sun-400 bg-forest-950 shadow-[inset_0_0_10px_rgba(0,0,0,0.7)]">
+    <div class="relative mt-2 grid flex-1 place-items-center py-3">
+      <div aria-hidden="true" class="${theme.splash} absolute inset-x-1 inset-y-1 rounded-[45%_55%_50%_50%/55%_45%_55%_45%] blur-xl"></div>
+      <div aria-hidden="true" class="${theme.splash2} absolute bottom-0 right-0 size-2/5 rounded-full blur-xl"></div>
       <img src="${src}" alt="${alt}" loading="lazy"
-        class="size-full object-cover transition duration-700 group-hover:scale-110 motion-reduce:transition-none">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-br from-fuchsia-400/15 via-transparent to-cyan-300/20 mix-blend-overlay"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"></div>
+        class="relative aspect-square w-[78%] rounded-[42%_58%_55%_45%/48%_44%_56%_52%] object-cover shadow-lg ring-4 ring-white/80 transition duration-700 group-hover:rotate-2 group-hover:scale-105 motion-reduce:transition-none">
       ${isCriticalStock(plant) ? createCriticalBadge() : ""}
       ${createActions(plant)}
     </div>`;
 }
 
-// --------------------------------------------------createCareStats(plant)
-function createCareStats(plant) {
+// --------------------------------------------------createCareStats(plant, careLevel)
+function createCareStats(plant, careLevel) {
   return `
-    <div class="mt-1.5 flex-1 rounded-sm border border-amber-900/30 bg-amber-50 px-2.5 py-2 text-gray-800 shadow-inner">
-      <p class="border-b border-amber-900/20 pb-1 text-[11px] font-bold uppercase tracking-wide text-amber-950">[ ${escapeHtml(plant.category)} ]</p>
-      <p class="mt-1 text-xs italic text-gray-600 empty:hidden">${escapeHtml(plant.scientificName)}</p>
-      <ul class="mt-1.5 space-y-1 text-xs font-medium [&_svg]:size-4 [&_svg]:shrink-0">
-        <li class="flex items-center gap-1.5">${ICONS.water}<span>Arrosage : <strong>${escapeHtml(plant.watering)}</strong></span></li>
-        <li class="flex items-center gap-1.5">${ICONS.sun}<span>Lumière : <strong>${escapeHtml(plant.exposition)}</strong></span></li>
-      </ul>
+    <div class="rounded-lg bg-white/60 px-3 py-2 text-center ring-1 ring-black/5">
+      <p class="text-[11px] italic leading-snug text-ink-700">
+        ${escapeHtml(plant.category)} · Arrosage <strong>${escapeHtml(plant.watering)}</strong> · <strong>${escapeHtml(plant.exposition)}</strong>
+      </p>
+      <div class="mt-1.5 flex items-center justify-center gap-2">
+        <span class="rounded-full ${careLevel.color} px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.15em] text-white">${careLevel.label}</span>
+        <span role="img" aria-label="Niveau ${careLevel.label}" class="text-xs leading-none text-sun-600">${"★".repeat(careLevel.stars)}</span>
+      </div>
     </div>`;
 }
 
@@ -95,12 +108,12 @@ function createStockAndPrice(plant) {
   const barColor = isCriticalStock(plant) ? "bg-alert-600" : "bg-leaf-500";
 
   return `
-    <div class="mt-1.5 rounded-sm bg-white/90 px-2.5 py-1.5 shadow-inner ring-1 ring-black/10">
-      <div class="flex items-center justify-between gap-2 font-mono text-[13px] font-bold">
-        <span class="${quantityColor}">STOCK/${plant.quantity}</span>
-        <span class="text-sun-600">PRIX/${formatPrice(plant.price)}</span>
+    <div class="mt-2 px-1">
+      <div class="flex items-center justify-between font-mono text-[12px] font-bold">
+        <span class="${quantityColor}">${plant.quantity} ${plant.quantity > 1 ? "unités" : "unité"}</span>
+        <span class="text-sun-600">${formatPrice(plant.price)}</span>
       </div>
-      <div class="mt-1 h-1 w-full overflow-hidden rounded-full bg-gray-200">
+      <div class="mt-1 h-1 w-full overflow-hidden rounded-full bg-black/10">
         <div class="h-full rounded-full ${barColor} transition-all duration-1000" style="width: ${stockPercentage}%"></div>
       </div>
     </div>`;
@@ -110,7 +123,7 @@ function createStockAndPrice(plant) {
 function createActions(plant) {
   const name = escapeHtml(plant.name);
   return `
-    <div class="absolute right-2 top-2 z-20 flex gap-1 opacity-100 md:opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
+    <div class="absolute right-0 top-0 z-20 flex gap-1 opacity-100 md:opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
       <button type="button" data-action="edit" data-id="${plant.id}" aria-label="Modifier ${name}"
         class="rounded-full bg-white/90 p-2 text-gray-600 shadow-sm backdrop-blur-sm transition hover:bg-emerald-100 hover:text-emerald-700">
         ${ICONS.edit}
@@ -125,14 +138,14 @@ function createActions(plant) {
 // -------------------------------------------------createCardBody(plant)
 function createCardBody(plant) {
   const careLevel = calculateCareLevel(plant);
+  const theme = getFrameTheme(plant);
   
   return `
     <div class="flex flex-1 flex-col">
-      ${createCardHeader(plant, careLevel)}
-      ${createPlantImage(plant)}
-      ${createCareStats(plant)}
+      ${createCardHeader(plant, theme)}
+      ${createPlantImage(plant, theme)}
+      ${createCareStats(plant, careLevel)}
       ${createStockAndPrice(plant)}
-      <p class="mt-1.5 px-1 text-[9px] font-semibold uppercase tracking-[0.25em] text-white/80 drop-shadow">${escapeHtml(plant.id)}</p>
     </div>`;
 }
 
@@ -143,8 +156,9 @@ function handleImageError(event) {
 
 // ---------------------------------------------createPlantCard(plant, index = 0)
 export function createPlantCard(plant, index = 0) {
+  const theme = getFrameTheme(plant);
   const card = document.createElement("article");
-  card.className = `${CARD_CLASSES} ${getFrameTheme(plant)} ${isCriticalStock(plant) ? CRITICAL_CARD_CLASSES : ""}`;
+  card.className = `${CARD_CLASSES} ${theme.paper} ${theme.border} ${isCriticalStock(plant) ? CRITICAL_CARD_CLASSES : ""}`;
   card.dataset.id = plant.id;
   card.style.animationDelay = `${Math.min(index, 12) * 50}ms`;
 
