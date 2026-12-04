@@ -314,21 +314,21 @@ export function renderWeather(cityName, weather, advice) {
     const humidityUnit  = current_units.relative_humidity_2m ?? "%";
     const weatherCode   = current.weather_code ?? 0;
 
-    // 1) Ville + état du ciel
+    // Ville + état du ciel
     document.getElementById('weather-city').textContent = cityName;
     document.getElementById('weather-condition').textContent = labelFromCode(weatherCode);
 
-    // 2) Température
+    // Température
     document.getElementById('temp').textContent = `${temperature}${tempUnit}`;
 
-    // 3) Les 3 indicateurs (séparés maintenant)
+    //  wind / pluie / humidité
     document.getElementById('wind-rain').textContent     = `${windSpeed} ${windUnit} -- ${precipitation} ${precipUnit} -- ${humidity}${humidityUnit}`;
     
 
-    // 4) Conseil d'entretien
+    // Conseil 
     document.getElementById('advice').textContent = advice;
 
-    // 5) Afficher la carte + changer l'icône / le fond
+    //  Afficher la carte + changer l'icône / le fond
     document.getElementById('weather-result').hidden = false;
     document.getElementById('weather').dataset.condition = conditionFromCode(weatherCode);
 }
@@ -354,4 +354,26 @@ function conditionFromCode(code) {
     if (code <= 82) return "rain";
     if (code <= 86) return "snow";
     return "storm";
+}
+
+
+
+// --------------------------------------------------------FILTER & Search ------------------------
+export function fillCategoryOptions(plants) {
+
+    const categoriesSelect  = document.getElementById('category')
+    if(!categoriesSelect) return ;
+
+
+    let set = [...new Set(plants.map(p => p.category))]
+    set.sort((a, b)=> a.localeCompare(b, "fr"))
+
+    set.forEach(category => {
+        const option = document.createElement('option')
+        option.value = category
+        option.textContent = category
+
+        categoriesSelect.appendChild(option)
+    })
+    
 }

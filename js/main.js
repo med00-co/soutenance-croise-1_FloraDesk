@@ -13,12 +13,15 @@ const gridPlants = document.getElementById('plants-grid')
 let previousPage = getPageFromHash();
 // ================= Import ================
 import {  fetchCoordinates, fetchPlants, fetchWeather,  } from "./api.js"
-import { SourceData, } from "./state.js"
-import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, setFormMode, resetFormMode, clearWeatherError, setWeatherLoading, renderWeather, showWeatherError } from "./render.js";
+import { changers, SourceData, } from "./state.js"
+import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, 
+    setFormMode, resetFormMode, clearWeatherError, setWeatherLoading, renderWeather,
+     showWeatherError, fillCategoryOptions } from "./render.js";
 import { calculateKpis } from "./kpis.js";
 import { buildPlant , addPlant , isFormValid, removePlant, updatePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
 import { getWeatherAdvice } from "./weather.js"
+import { getVisibilitePlants, matchesSearch } from "./filters.js"
 
 // =================================Functions ===================================
 
@@ -71,6 +74,10 @@ const init = () => {
     document.getElementById('cancel-btn').addEventListener('click', handleCancel)
     document.getElementById('weather-btn').addEventListener('click', handleWeatherSearch)
 
+    document.getElementById('search').addEventListener('input', handleFiltersChange)
+    document.getElementById('category').addEventListener('change', handleFiltersChange)
+    document.getElementById('sort').addEventListener('change', handleFiltersChange)
+
     document.getElementById('city').addEventListener('keydown', (e)=>{
         if (e.key === "Enter") handleWeatherSearch()
         
@@ -86,8 +93,9 @@ async function loadPlants () {
 
      try {
         SourceData.plants = await fetchPlants()
+        fillCategoryOptions(SourceData.plants)
         refreshUI()
-
+        
         console.log(SourceData.plants.length)
      } catch (error) {
         inventoryError.textContent = "une erreur s'est produite"
@@ -128,7 +136,7 @@ function handleFormSubmit(event) {
 
 // ============================= DRY===============
 function refreshUI(){
-    renderPlants(SourceData.plants)                
+    renderVisiblePlants()               
     renderKpis(calculateKpis(SourceData.plants))   
 }                                                  
 // =================================================
@@ -224,3 +232,17 @@ document.getElementById('weather-cities').addEventListener('click' , (e) => {
     document.getElementById('city').value = btn.dataset.city
     handleWeatherSearch()
 })
+
+// ------------------------------------ search / Filter --------------
+// ----------------------------renderVisiblePlants()
+export function renderVisiblePlants() {
+    renderPlants(getVisibilitePlants(SourceData.plants, changers))
+}
+
+// -----------------------------handleFiltersChange()
+export function handleFiltersChange() {
+    changers.search = document.getElementById('search').value
+    changers.category = document.getElementById('category').value
+    changers.sort =  document.getElementById('sort').value
+    renderVisiblePlants()
+}

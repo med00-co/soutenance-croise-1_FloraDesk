@@ -23,3 +23,8 @@ export const escapeHtml = (text) => {
     div.textContent = text
     return div.innerHTML
 }
+
+// ----------------------------------normalizeText(text)
+export function normalizeText(text) {
+    return text.normalize('NFD').replace(/\p{Diacritic}/gu , "").toLowerCase().trim()
+}
