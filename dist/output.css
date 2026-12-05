@@ -43,6 +43,7 @@
     --color-sky-600: oklch(58.8% 0.158 241.966);
     --color-sky-700: oklch(50% 0.134 242.749);
     --color-sky-800: oklch(44.3% 0.11 240.79);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-800: oklch(42.4% 0.199 265.638);
     --color-indigo-800: oklch(39.8% 0.195 277.366);
@@ -597,6 +598,9 @@
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
+  }
+  .w-96 {
+    width: calc(var(--spacing) * 96);
   }
   .w-\[78\%\] {
     width: 78%;
@@ -2254,6 +2258,9 @@
       .hover\:bg-black\/35:hover {
         background-color: color-mix(in oklab, var(--color-black) 35%, transparent);
       }
+    }
+    .hover\:bg-blue-400:hover {
+      background-color: var(--color-blue-400);
     }
     .hover\:bg-cream-100:hover {
       background-color: var(--color-cream-100);

@@ -299,7 +299,7 @@ export function clearWeatherError() {
     weatherError.hidden = true
 }
 
-// -----------------------------renderWeather(cityName, weather, advice)
+
 // -----------------------------renderWeather(cityName, weather, advice)
 export function renderWeather(cityName, weather, advice) {
     const { current, current_units } = weather;
@@ -322,7 +322,7 @@ export function renderWeather(cityName, weather, advice) {
     document.getElementById('temp').textContent = `${temperature}${tempUnit}`;
 
     //  wind / pluie / humidité
-    document.getElementById('wind-rain').textContent     = `${windSpeed} ${windUnit} -- ${precipitation} ${precipUnit} -- ${humidity}${humidityUnit}`;
+    document.getElementById('wind-rain').textContent     = `Vent: ${windSpeed} ${windUnit} -- Pluie: ${precipitation} ${precipUnit} -- Humidité: ${humidity}${humidityUnit}`;
     
 
     // Conseil 

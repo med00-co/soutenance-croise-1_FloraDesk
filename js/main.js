@@ -21,7 +21,7 @@ import { calculateKpis } from "./kpis.js";
 import { buildPlant , addPlant , isFormValid, removePlant, updatePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
 import { getWeatherAdvice } from "./weather.js"
-import { getVisibilitePlants, matchesSearch } from "./filters.js"
+import { getVisibilitePlants } from "./filters.js"
 
 // =================================Functions ===================================
 
@@ -96,7 +96,7 @@ async function loadPlants () {
         fillCategoryOptions(SourceData.plants)
         refreshUI()
         
-        console.log(SourceData.plants.length)
+        
      } catch (error) {
         inventoryError.textContent = "une erreur s'est produite"
         inventoryError.hidden = false
@@ -199,10 +199,10 @@ async function handleWeatherSearch(){
 
     try {
         const coordinates = await fetchCoordinates(city)
-        console.log("coords:", coordinates)
+        
 
         const weather = await fetchWeather(coordinates.latitude , coordinates.longitude)
-        console.log("weather:", weather) 
+        
 
         const advice = getWeatherAdvice(
             weather.current.temperature_2m,
