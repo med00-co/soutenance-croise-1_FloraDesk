@@ -23,6 +23,8 @@ import { validerForm } from "./validation.js"
 import { getWeatherAdvice } from "./weather.js"
 import { getVisibilitePlants } from "./filters.js"
 
+import { savePlants, getStoredPlants } from "./storage.js"
+
 // =================================Functions ===================================
 
 // ---------------------------------------------------getPageFromHash()
@@ -92,7 +94,13 @@ async function loadPlants () {
      inventoryLoader.hidden = false
 
      try {
-        SourceData.plants = await fetchPlants()
+        const sorted = getStoredPlants()
+        if(Array.isArray(sorted)){
+            SourceData.plants = sorted
+        } else {
+            SourceData.plants = await fetchPlants()
+        }
+        
         fillCategoryOptions(SourceData.plants)
         refreshUI()
         
@@ -138,6 +146,7 @@ function handleFormSubmit(event) {
 function refreshUI(){
     renderVisiblePlants()               
     renderKpis(calculateKpis(SourceData.plants))   
+    savePlants(SourceData.plants)
 }                                                  
 // =================================================
 
