@@ -6,7 +6,7 @@ export function savePlants(plants) {
     try {
         localStorage.setItem(PLANTS_CHANGES, plts)
     }catch (error){
-        throw new Error("Erreur lors de la sauvegarde :", error)
+        console.error("Erreur lors de la sauvegarde :", error)
     }
 }
 
@@ -18,7 +18,7 @@ export function getStoredPlants(){
         
         return JSON.parse(data)
     }catch (error) {
-        console.log("Erreur lors du chargement :", error)
+        console.error("Erreur lors du chargement :", error)
         return null ;
     }
     

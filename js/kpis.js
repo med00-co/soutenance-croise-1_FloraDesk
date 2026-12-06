@@ -3,8 +3,15 @@ export function calculateKpis(plants) {
     const kpis = {}
 
     // -----------------------references
-    
-    // const reference = plants.filter(plant => plant.quantity > 0)
+
+    // let categories = []
+    // plants.forEach(plant => {
+
+    //  if(! categories.includes(plant.category)) {
+    //    categories.push(plant.category)  
+    //  } 
+    // });  
+    // kpis.ref = categories.length
     kpis.ref = plants.length
     
 

@@ -221,7 +221,7 @@ async function handleWeatherSearch(){
 
         renderWeather(coordinates.name , weather, advice)
     }catch (error) {
-        console.log(error)
+        console.error(error)
 
         if (error.message === "Ville introuvable"){
             showWeatherError("Ville introuvable")
