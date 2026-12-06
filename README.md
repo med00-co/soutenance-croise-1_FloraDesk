@@ -137,5 +137,6 @@ floradesk/
 - Suivi Agile : tableau GitHub Projects (Backlog, To Do, In Progress, Testing, Done).
 
 ## Auteur : 
-- Mohamed Id irrami 
-- YouCode - Projet réalisé au sein d'une formation - 
+
+             Mohamed Id irrami 
+ -YouCode - Projet réalisé au sein d'une formation - 
