@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FloraDesk | Gestion de pépinière</title>
-  <link rel="icon" type="image/png" href="./assets/logo1.png">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,7 +295,7 @@
         </div>
 
         <span class="inline-flex items-center gap-2 rounded-full bg-leaf-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-leaf-600 ring-1 ring-inset ring-leaf-500/20">
-        <span class="size-1.5 rounded-full bg-leaf-500"></span>
+        <span id="point" class="size-1.5 rounded-full bg-leaf-500"></span>
         <span id="form-mode-label">Nouvelle fiche</span>
         </span>
     </div>
@@ -409,14 +409,7 @@
             <input type="url" id="image" name="image" inputmode="url" placeholder="https://…"
                     class="w-full flex-1 rounded-xl border border-line-200 bg-cream-50 px-3.5 py-2.5 text-ink-900 transition placeholder:text-ink-700/40 hover:border-leaf-500/60 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/20 aria-invalid:border-alert-600 aria-invalid:ring-alert-600/20">
 
-            <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-line-200 bg-cream-50">
-                <img id="plant-preview-img" alt="" hidden class="size-full object-cover">
-                <svg id="plant-preview-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    class="size-6 text-leaf-600/50" aria-hidden="true">
-                <path d="M4 20c0-8 6-14 16-16 0 10-6 16-14 16H4Z" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M4 20c4-4 8-6 12-8" stroke-linecap="round"/>
-                </svg>
-            </div>
+            
             </div>
             <p id="image-error" aria-live="polite" class="mt-1 min-h-5 text-sm text-alert-600"></p>
         </div>
@@ -437,6 +430,22 @@
     </form>
     </section>
   </main>
+
+  <!-- -------------------POP UP--------------------- -->
+   <dialog id="delete-dialog" aria-labelledby="delete-title" class="m-auto rounded-3xl backdrop:bg-forest-950/50">
+    <div class="p-6 flex flex-col gap-4">
+        <h2 id="delete-title" class="text-xl font-semibold">Supprimer cette plante ?</h2>
+        <p id="delete-message" class="text-forest-700"></p>
+        <div class="flex gap-3 justify-end mt-2">
+        <button id="delete-cancel-btn" type="button" autofocus class="px-4 py-2 rounded-xl bg-cream-100 text-forest-800 hover:bg-line-200 transition cursor-pointer">
+            Annuler
+        </button>
+        <button id="delete-confirm-btn" type="button" class="px-4 py-2 rounded-xl bg-alert-600/90 text-white hover:bg-alert-600 transition cursor-pointer">
+            Supprimer
+        </button>
+        </div>
+    </div>
+   </dialog>
 
   <!-- ========== FOOTER ========== -->
   <footer class="relative mt-8 space-y-1 bg-forest-900 px-4 pb-8 pt-12 text-center text-sm text-leaf-200 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:-mb-px before:h-5 before:wave-top">

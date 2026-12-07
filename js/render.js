@@ -261,6 +261,17 @@ export function fillForm(plant) {
 export function setFormMode(isEdit) {
     document.getElementById('form-title').textContent = isEdit ?  "Modifier la plante" : "Ajouter une plante"
     document.getElementById('save-btn').textContent = isEdit ? "Mettre à jour" : "Enregistrer"
+
+    document.getElementById('form-mode-label').textContent = isEdit ? "Modification" : "Nouvelle fiche"
+    
+    const badge = document.getElementById('form-mode-label').parentElement
+    badge.className = isEdit
+        ? "inline-flex items-center gap-2 rounded-full bg-yellow-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-yellow-700 ring-1 ring-inset ring-yellow-500/20"
+        : "inline-flex items-center gap-2 rounded-full bg-leaf-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-leaf-600 ring-1 ring-inset ring-leaf-500/20"
+    
+    document.getElementById('form-subtitle').hidden = isEdit
+
+    document.getElementById('point').className = isEdit ? "size-1.5 rounded-full bg-yellow-500" : "size-1.5 rounded-full bg-leaf-500"
 }
 
 // --------------------------------- resetFormMode()
@@ -376,4 +387,17 @@ export function fillCategoryOptions(plants) {
         categoriesSelect.appendChild(option)
     })
     
+}
+
+// ---------------------------------------POP UP---------------------------------
+// ------------------------------------openDeleteDialog(plantName)
+export function openDeleteDialog(plantName) {
+    document.getElementById('delete-message').textContent = plantName
+    const dialog = document.getElementById('delete-dialog')
+    dialog.showModal()
+}
+
+// ------------------------------------closeDeleteDialog()
+export function closeDeleteDialog() {
+    document.getElementById('delete-dialog').close()
 }

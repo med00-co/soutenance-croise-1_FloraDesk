@@ -11,12 +11,16 @@ const inventoryLoader = document.getElementById('inventory-loader')
 const gridPlants = document.getElementById('plants-grid')
 
 let previousPage = getPageFromHash();
+
+let plantToDeleteId = null
 // ================= Import ================
 import {  fetchCoordinates, fetchPlants, fetchWeather,  } from "./api.js"
 import { changers, SourceData, } from "./state.js"
 import { renderPlants, renderKpis, readFormValues , showFormErrors, fillForm, 
     setFormMode, resetFormMode, clearWeatherError, setWeatherLoading, renderWeather,
-     showWeatherError, fillCategoryOptions } from "./render.js";
+     showWeatherError, fillCategoryOptions, 
+     openDeleteDialog,
+     closeDeleteDialog} from "./render.js";
 import { calculateKpis } from "./kpis.js";
 import { buildPlant , addPlant , isFormValid, removePlant, updatePlant,  } from "./crud.js"
 import { validerForm } from "./validation.js"
@@ -84,6 +88,11 @@ const init = () => {
         if (e.key === "Enter") handleWeatherSearch()
         
     })
+
+    // ----------pop up
+    document.getElementById('delete-confirm-btn').addEventListener('click', handleDeleteConfirm)
+    document.getElementById('delete-cancel-btn').addEventListener('click', handleDeleteCancel)
+    document.getElementById('delete-dialog').addEventListener('close', effacePlantId)
 }
 
 init()
@@ -163,12 +172,13 @@ function handleGridClick(event) {
     const plantX = SourceData.plants.find(p => p.id === btnId)
     if(!plantX) return 
     
+    
     if(btnAction === "delete"){
-        const confirmation = confirm(`Voulez-vous supprimer la plante ${plantX.name}?`)
-        if(confirmation){
-            removePlant(btnId)
-            refreshUI()
-        }
+
+        plantToDeleteId = btnId
+        openDeleteDialog(plantX.name)
+        
+        
     }
 
     // -------------edit
@@ -184,6 +194,27 @@ function handleGridClick(event) {
     
     
 }
+// =============================== POP UP ================
+// -------------------handleDeleteConfirm()
+function handleDeleteConfirm(){
+    if(plantToDeleteId !== null){
+        removePlant(plantToDeleteId)
+        closeDeleteDialog()
+        refreshUI()
+    }
+}
+
+// ----------------handleDeleteCancel()
+function handleDeleteCancel(){
+    plantToDeleteId = null
+    closeDeleteDialog()
+}
+
+// -------------effacePlantId()
+function effacePlantId(){
+    plantToDeleteId = null
+}
+// ===========================================================
 
 // ---------------------handleCancel()
 function handleCancel() {
