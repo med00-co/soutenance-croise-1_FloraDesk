@@ -377,3 +377,16 @@ export function fillCategoryOptions(plants) {
     })
     
 }
+
+// ---------------------------------------POP UP---------------------------------
+// ------------------------------------openDeleteDialog(plantName)
+export function openDeleteDialog(plantName) {
+    document.getElementById('delete-message').textContent = plantName
+    const dialog = document.getElementById('delete-dialog')
+    dialog.showModal()
+}
+
+// ------------------------------------closeDeleteDialog()
+export function closeDeleteDialog() {
+    document.getElementById('delete-dialog').close()
+}
