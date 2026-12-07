@@ -438,6 +438,22 @@
     </section>
   </main>
 
+  <!-- -------------------POP UP--------------------- -->
+   <dialog id="delete-dialog" aria-labelledby="delete-title" class="m-auto rounded-3xl backdrop:bg-forest-950/50">
+    <div class="p-6 flex flex-col gap-4">
+        <h2 id="delete-title" class="text-xl font-semibold">Supprimer cette plante ?</h2>
+        <p id="delete-message" class="text-forest-700"></p>
+        <div class="flex gap-3 justify-end mt-2">
+        <button id="delete-cancel-btn" type="button" autofocus class="px-4 py-2 rounded-xl bg-forest-100 text-forest-800 hover:bg-forest-200 transition">
+            Annuler
+        </button>
+        <button id="delete-confirm-btn" type="button" class="px-4 py-2 rounded-xl bg-alert-600 text-white hover:bg-alert-700 transition">
+            Supprimer
+        </button>
+        </div>
+    </div>
+   </dialog>
+
   <!-- ========== FOOTER ========== -->
   <footer class="relative mt-8 space-y-1 bg-forest-900 px-4 pb-8 pt-12 text-center text-sm text-leaf-200 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:-mb-px before:h-5 before:wave-top">
     <p class="font-display text-base font-semibold text-white">FloraDesk</p>
