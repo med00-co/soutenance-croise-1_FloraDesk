@@ -92,6 +92,7 @@ const init = () => {
     // ----------pop up
     document.getElementById('delete-confirm-btn').addEventListener('click', handleDeleteConfirm)
     document.getElementById('delete-cancel-btn').addEventListener('click', handleDeleteCancel)
+    document.getElementById('delete-dialog').addEventListener('close', effacePlantId)
 }
 
 init()
@@ -207,6 +208,11 @@ function handleDeleteConfirm(){
 function handleDeleteCancel(){
     plantToDeleteId = null
     closeDeleteDialog()
+}
+
+// -------------effacePlantId()
+function effacePlantId(){
+    plantToDeleteId = null
 }
 // ===========================================================
 
