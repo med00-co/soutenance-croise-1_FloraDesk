@@ -131,7 +131,7 @@ function handleFormSubmit(event) {
     
     const idP = document.getElementById('plant-id').value
     const formObject = readFormValues()
-    const erreurs = validerForm(formObject)
+    const erreurs = validerForm(formObject , SourceData.plants , idP)
     showFormErrors(erreurs)
     if (!isFormValid(erreurs)) return ;
 
