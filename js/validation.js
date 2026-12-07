@@ -1,4 +1,4 @@
-export function validerForm(formObject ) {
+export function validerForm(formObject, plants = [] , currentId = null ) {
     const  nomRegex = /^[\p{L}\s\-']{2,50}$/u
     const scientificRegex = /^[\p{L}\d\s\-\.'×x()]{0,80}$/u;
     const quantityRegex = /^[0-9]+$/
@@ -13,6 +13,16 @@ export function validerForm(formObject ) {
     }
     else {
         erreurs.nom = ""
+    }
+
+    // -------------------nom unique
+    const nomActuel = formObject.nom.trim().toLowerCase()
+    const AlreadyExist = plants.some(plant =>
+        plant.name.trim().toLowerCase() === nomActuel && plant.id !== currentId
+    )
+
+    if(AlreadyExist){
+        erreurs.nom = "Ce nom existe déja. Entrer un nom différent."
     }
 
     // ----------------------scientificName
