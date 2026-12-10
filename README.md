@@ -4,7 +4,10 @@ Application web de gestion d'inventaire pour une pépinière, avec météo en te
 Projet individuel YouCode, réalisé en **JavaScript Vanilla** (sans framework) et **Tailwind CSS v4**.
  
 > Auteur : Mohamed Id irrami – YouCode Safi – 2026
- 
+-----------------------------------------
+> live Demo : https://med00-co.github.io/soutenance-croise-1_FloraDesk/
+
+
 ## Contexte
  
 La pépinière FloraDesk suivait ses stocks sur papier : erreurs de comptage, ruptures imprévues et difficulté à décider de l'arrosage selon la météo locale. FloraDesk digitalise ce suivi : inventaire consultable et modifiable, alerte visuelle sur les stocks critiques, indicateurs clés et météo de la ville avec un conseil d'entretien.
